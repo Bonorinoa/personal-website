@@ -83,6 +83,7 @@ async function fetchOnce(owner: string, repo: string): Promise<State> {
     const contributors = data?.contributors as Contributor[] | undefined;
     if (data?.status === 'ready') return { status: 'ready', weeks: data.weeks ?? [], languages, lastCommit, repo: repoMeta, contributors };
     if (data?.status === 'pending') return { status: 'pending', weeks: [], languages, lastCommit, repo: repoMeta, contributors };
+    if (data?.status === 'rate_limited') return { status: 'pending', weeks: [], languages, lastCommit, repo: repoMeta, contributors };
     return { status: 'error', weeks: [], error: data?.message ?? 'Unknown response from github-commits' };
   } catch (e) {
     return { status: 'error', weeks: [], error: e instanceof Error ? e.message : String(e) };

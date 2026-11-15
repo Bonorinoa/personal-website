@@ -17,6 +17,9 @@ const corsHeaders = {
 
 const CACHE = new Map<string, { at: number; body: unknown }>();
 const TTL_MS = 6 * 60 * 60 * 1000; // 6 hours
+// When GitHub rate-limits us, stop calling it for a while instead of hammering.
+let RATE_LIMITED_UNTIL = 0;
+const RATE_LIMIT_BACKOFF_MS = 15 * 60 * 1000;
 
 function ghHeaders() {
   const token = Deno.env.get('GITHUB_TOKEN');
@@ -159,6 +162,13 @@ serve(async (req) => {
       });
     }
 
+    if (Date.now() < RATE_LIMITED_UNTIL) {
+      const body = hit?.body ?? { status: 'rate_limited', message: 'GitHub rate limit — try again later' };
+      return new Response(JSON.stringify(body), {
+        headers: { ...corsHeaders, 'Content-Type': 'application/json', 'X-Cache': hit ? 'STALE' : 'SKIP' },
+      });
+    }
+
     const [statsRes, languages, lastCommit, repoMeta, contributors] = await Promise.all([
       fetch(`https://api.github.com/repos/${owner}/${repo}/stats/commit_activity`, { headers: ghHeaders() }),
       fetchLanguages(owner, repo),
@@ -171,6 +181,18 @@ serve(async (req) => {
       // Stats still computing — return other signals now, don't cache.
       return new Response(JSON.stringify({ status: 'pending', languages, lastCommit, repo: repoMeta, contributors }), {
         headers: { ...corsHeaders, 'Content-Type': 'application/json' },
+      });
+    }
+    if (statsRes.status === 403 || statsRes.status === 429) {
+      const text = await statsRes.text();
+      console.warn(`github-commits ${key} rate-limited [${statsRes.status}]: ${text.slice(0, 120)}`);
+      const retryAfter = Number(statsRes.headers.get('retry-after'));
+      const reset = Number(statsRes.headers.get('x-ratelimit-reset'));
+      RATE_LIMITED_UNTIL = reset ? reset * 1000 : Date.now() + (retryAfter ? retryAfter * 1000 : RATE_LIMIT_BACKOFF_MS);
+      // Serve stale data if we have it; otherwise a soft 200 so the page keeps working.
+      const body = hit?.body ?? { status: 'rate_limited', message: 'GitHub rate limit — try again later', languages, lastCommit, repo: repoMeta, contributors };
+      return new Response(JSON.stringify(body), {
+        headers: { ...corsHeaders, 'Content-Type': 'application/json', 'X-Cache': hit ? 'STALE' : 'SKIP' },
       });
     }
     if (!statsRes.ok) {

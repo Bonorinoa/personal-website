@@ -1,4 +1,5 @@
 import { useEffect } from 'react';
+import resumeAsset from '@/assets/resume.pdf.asset.json';
 import { Helmet } from 'react-helmet-async';
 import { motion } from 'framer-motion';
 import { useMode } from '@/hooks/useMode';
@@ -134,7 +135,7 @@ const Academic = () => {
                 <a href="mailto:agbonorino@proton.me" className="inline-flex items-center gap-1.5 text-foreground hover:text-cobalt transition-colors min-h-[44px] py-2">
                   <Mail className="w-3.5 h-3.5" /> <span className="truncate">agbonorino@proton.me</span>
                 </a>
-                <a href="/cv.pdf" className="inline-flex items-center gap-1.5 text-foreground hover:text-cobalt transition-colors min-h-[44px] py-2">
+                <a href={resumeAsset.url} className="inline-flex items-center gap-1.5 text-foreground hover:text-cobalt transition-colors min-h-[44px] py-2">
                   <Download className="w-3.5 h-3.5" /> CV (PDF)
                 </a>
                 <a href="https://www.linkedin.com/in/augustogbono/" target="_blank" rel="noopener noreferrer" className="inline-flex items-center gap-1.5 text-foreground hover:text-cobalt transition-colors min-h-[44px] py-2">

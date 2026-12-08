@@ -31,7 +31,9 @@ export type PubType =
   | 'proceedings'
   | 'essay'
   | 'replication'
-  | 'working-paper';
+  | 'working-paper'
+  | 'preregistration'
+  | 'public-writing';
 
 // Demo types for embedding
 export type DemoType = 'colab' | 'vercel' | 'streamlit' | 'github' | 'iframe' | 'video';
@@ -95,6 +97,8 @@ export interface Artifact {
   location?: string;
   date: string;           // ISO date or date range
   endDate?: string;       // For ongoing roles/education
+  /** Free-text date shown as-is instead of the formatted range, e.g. "Summer 2025". */
+  displayDate?: string;
   summary: string;
   details?: string[];     // Bullet points for expanded view
   links?: ArtifactLinks;
@@ -134,16 +138,19 @@ export interface InboxItem {
 }
 
 // Tag definitions for Build mode legend
-export const TAG_DEFINITIONS: Record<CollaborationTag, { ratio: string; description: string }> = {
+export const TAG_DEFINITIONS: Record<CollaborationTag, { label: string; ratio: string; description: string }> = {
   'vibe-coded': {
+    label: 'Agent-written',
     ratio: '~20/80',
     description: 'Mostly AI-generated; I provided direction/design feedback'
   },
   'vibe-engineered': {
+    label: 'Co-engineered',
     ratio: '~50/50',
     description: 'I designed systems + analyses; AI executed substantial work'
   },
   'ai-assisted': {
+    label: 'AI-assisted',
     ratio: '~80/20',
     description: 'I did most implementation; AI as pair programmer'
   }

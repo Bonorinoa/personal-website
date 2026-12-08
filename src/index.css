@@ -96,6 +96,19 @@
     --font-display: 'Fraunces', 'Iowan Old Style', Georgia, serif;
   }
 
+  /* Shared cream nav bar: same look on every page, including /build */
+  .nav-cream {
+    --paper: 38 44% 94%;
+    --ink: 24 40% 8%;
+    --rule: 36 24% 72%;
+    --muted-ink: 28 18% 28%;
+    --subtle: 38 32% 88%;
+    --background: var(--paper);
+    --foreground: var(--ink);
+    --muted-foreground: var(--muted-ink);
+    --border: var(--rule);
+  }
+
   /* BUILD — cool graphite paper, cobalt accent, Geist */
   [data-world='build'] {
     --paper: 210 8% 93%;          /* #ececec slightly cool */

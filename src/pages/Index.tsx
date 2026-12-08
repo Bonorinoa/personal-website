@@ -73,7 +73,7 @@ const Index = () => {
                 </span>
               </h1>
               <p className="mt-4 sm:mt-5 font-serif italic text-base sm:text-lg lg:text-xl text-ink/65 max-w-3xl leading-snug">
-                Applied micro-econometrician who likes to build agents and research tools
+                Applied micro-econometrician. I build measurement tools and research agents.
               </p>
 
             </motion.div>
@@ -92,7 +92,7 @@ const Index = () => {
                 kind="academic"
                 label="Curriculum vitae"
                 title="Resume"
-                preview={`A snapshot of my past\n`}
+                preview="Research, teaching and publications"
                 backgroundImage={resumeArt}
                 dimmed={hovered !== null && hovered !== 'academic'}
                 onHover={(k) => setHovered(k)}
@@ -102,7 +102,7 @@ const Index = () => {
                 kind="build"
                 label="Software & systems"
                 title="Portfolio"
-                preview="Tools that make my life easier"
+                preview="Open-source tools, with the commit history attached"
                 backgroundImage={portfolioArt}
                 dimmed={hovered !== null && hovered !== 'build'}
                 onHover={(k) => setHovered(k)}
@@ -119,14 +119,14 @@ const Index = () => {
             >
               <Link
                 to="/consulting"
-                className="font-serif italic text-[14px] sm:text-[15px] text-ink/55 hover:text-[hsl(var(--oxblood))] transition-colors"
+                className="font-serif italic text-sm sm:text-base text-[hsl(var(--oxblood))] underline-offset-4 hover:underline transition-colors"
               >
-                Independent review for a named decision →
+                § Independent review for a named decision →
               </Link>
             </motion.p>
           </section>
 
-          <Footer />
+          <Footer className="pl-8 sm:pl-16 lg:pl-28 pr-5 sm:pr-10 lg:pr-16" />
 
         </div>
       </div>

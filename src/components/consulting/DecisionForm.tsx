@@ -15,6 +15,8 @@ export function DecisionForm() {
   const [deadline, setDeadline] = useState('');
   const [cost, setCost] = useState('');
   const [email, setEmail] = useState('');
+  // Honeypot: hidden from people, often filled in by bots.
+  const [website, setWebsite] = useState('');
   const [submittedEmail, setSubmittedEmail] = useState('');
   const [status, setStatus] = useState<'idle' | 'sending' | 'sent' | 'error'>('idle');
 
@@ -40,6 +42,11 @@ export function DecisionForm() {
 
   const handleSubmit = async (e: FormEvent) => {
     e.preventDefault();
+    if (website.trim()) {
+      // Bot submission: drop it without saving, and don't tell the bot.
+      setStatus('sent');
+      return;
+    }
     setStatus('sending');
 
     const trimmedEmail = email.trim();
@@ -96,10 +103,23 @@ export function DecisionForm() {
   const inputClass = `${fieldClass} ${placeholderClass} ${busy ? 'opacity-70' : ''}`;
 
   return (
-    <form onSubmit={handleSubmit} className="max-w-xl" aria-busy={busy}>
+    <form onSubmit={handleSubmit} className="relative max-w-xl" aria-busy={busy}>
       <p className="mt-3 font-serif italic text-[14px] text-[hsl(var(--muted-ink))]">
         Twenty minutes. Deadline and cost of being wrong, not a pitch deck.
       </p>
+
+      <div aria-hidden="true" className="absolute -left-[9999px] h-px w-px overflow-hidden">
+        <label htmlFor="website">Website</label>
+        <input
+          id="website"
+          name="website"
+          type="text"
+          tabIndex={-1}
+          autoComplete="off"
+          value={website}
+          onChange={(e) => setWebsite(e.target.value)}
+        />
+      </div>
 
       <fieldset disabled={busy} className="mt-6 space-y-5">
         <div>
@@ -180,11 +200,10 @@ export function DecisionForm() {
 
       <Button
         type="submit"
-        variant="outline"
         disabled={busy}
-        className={`mt-7 min-h-[44px] rounded-[2px] border-[hsl(var(--oxblood))] bg-transparent px-5 text-[14px] font-normal tracking-wide text-[hsl(var(--oxblood))] hover:bg-[hsl(var(--oxblood))] hover:text-[hsl(var(--paper))] ${busy ? 'opacity-60 cursor-wait disabled:opacity-60' : ''}`}
+        className={`mt-7 min-h-[44px] rounded-[2px] border border-[hsl(var(--oxblood))] bg-[hsl(var(--oxblood))] px-5 text-[14px] font-normal tracking-wide text-[hsl(var(--paper))] hover:bg-[hsl(var(--oxblood)/0.88)] ${busy ? 'opacity-60 cursor-wait disabled:opacity-60' : ''}`}
       >
-        {busy ? 'Sending…' : 'Send'}
+        {busy ? 'Sending…' : 'Send request'}
       </Button>
     </form>
   );

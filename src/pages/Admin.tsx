@@ -160,9 +160,6 @@ const Admin = () => {
                 <Button type="submit" disabled={sending} className="w-full">
                   {sending ? <Loader2 className="w-4 h-4 animate-spin" /> : 'Send magic link'}
                 </Button>
-                <p className="text-xs text-muted-foreground">
-                  Allowlist: {ADMIN_EMAILS.length} email{ADMIN_EMAILS.length !== 1 ? 's' : ''} configured.
-                </p>
               </form>
             )}
             <div className="mt-10 hairline-t pt-6">

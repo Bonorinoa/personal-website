@@ -5,17 +5,16 @@ import { Navigation } from '@/components/shared/Navigation';
 import { Footer } from '@/components/shared/Footer';
 import { NomologicalNet } from '@/components/consulting/NomologicalNet';
 import { DecisionForm } from '@/components/consulting/DecisionForm';
-import { INTRO, NOTES, WHAT_YOU_GET, WRITING } from '@/data/consulting';
+import { INTRO, NOTES, WHAT_YOU_GET, WRITING, WORK_WAYS } from '@/data/consulting';
 
 const kicker = 'font-mono text-[11px] uppercase tracking-[0.22em] text-[hsl(var(--oxblood))]';
 
-const TITLE = 'Methods review | Augusto Gonzalez-Bonorino';
+const TITLE = 'Methods review | Augusto González-Bonorino';
 const META_DESCRIPTION =
   'A second look at the evidence behind a decision: which measures your assumptions allow, the range of answers the data supports, and what to collect next.';
 const SOCIAL_DESCRIPTION =
   "Before you act on a number: what the evidence supports, what it doesn't, and what to collect next.";
 const URL = 'https://augusto-gonzalezbonorino.com/consulting';
-const OG_IMAGE = 'https://augusto-gonzalezbonorino.com/og-image.jpg';
 
 const Consulting = () => {
   useWorld('academic');
@@ -31,13 +30,8 @@ const Consulting = () => {
         <meta property="og:description" content={SOCIAL_DESCRIPTION} />
         <meta property="og:type" content="website" />
         <meta property="og:url" content={URL} />
-        <meta property="og:image" content={OG_IMAGE} />
-        <meta property="og:image:width" content="1200" />
-        <meta property="og:image:height" content="630" />
-        <meta name="twitter:card" content="summary_large_image" />
         <meta name="twitter:title" content={TITLE} />
         <meta name="twitter:description" content={SOCIAL_DESCRIPTION} />
-        <meta name="twitter:image" content={OG_IMAGE} />
       </Helmet>
 
       <div className="min-h-screen bg-background text-foreground">
@@ -57,7 +51,43 @@ const Consulting = () => {
             </p>
           </header>
 
-          <p className="mt-8 mb-3 max-w-[60ch] font-serif text-[15px] text-[hsl(var(--muted-ink))]">{INTRO}</p>
+          <section aria-labelledby="two-ways" className="mt-10 border-t border-[hsl(var(--rule))] pt-6">
+            <div id="two-ways" className={kicker}>§ Two ways to work</div>
+            <div className="mt-5 grid grid-cols-1 gap-5 md:grid-cols-2">
+              {WORK_WAYS.map((way) => (
+                <article
+                  key={way.title}
+                  className="flex flex-col rounded-[2px] border border-[hsl(var(--rule))] bg-[hsl(var(--paper))] p-5 sm:p-6"
+                >
+                  <h2 className="font-serif text-xl font-medium leading-tight">{way.title}</h2>
+                  <p className="mt-3 font-serif text-[15px] italic leading-relaxed text-[hsl(var(--muted-ink))]">{way.who}</p>
+                  <p className="mt-3 font-serif text-[15px] leading-relaxed text-foreground/85">{way.what}</p>
+                  <p className="mt-3 font-serif text-[14px] leading-relaxed text-[hsl(var(--muted-ink))]">{way.format}</p>
+                  <div className="mt-auto pt-5">
+                    <a
+                      href={way.href}
+                      {...(way.external ? { target: '_blank', rel: 'noreferrer' } : {})}
+                      className="inline-flex min-h-[44px] items-center font-serif text-[15px] text-[hsl(var(--oxblood))] underline decoration-[hsl(var(--oxblood)/0.35)] underline-offset-4 hover:decoration-[hsl(var(--oxblood))]"
+                    >
+                      {way.linkLabel}
+                    </a>
+                  </div>
+                </article>
+              ))}
+            </div>
+            <p className="mt-4 font-serif text-[14px] italic text-[hsl(var(--muted-ink))]">
+              Not sure which fits?{' '}
+              <a
+                href="#decision"
+                className="text-[hsl(var(--oxblood))] underline decoration-[hsl(var(--oxblood)/0.35)] underline-offset-4 hover:decoration-[hsl(var(--oxblood))]"
+              >
+                Write anyway
+              </a>
+              ; I'll point you to the right one.
+            </p>
+          </section>
+
+          <p className="mt-10 mb-8 max-w-[60ch] font-serif text-[15px] text-[hsl(var(--muted-ink))]">{INTRO}</p>
 
           <NomologicalNet />
 
@@ -72,13 +102,6 @@ const Consulting = () => {
                 </div>
               ))}
             </div>
-          </section>
-
-          <section className="mt-14 border-y border-[hsl(var(--rule))] py-9 sm:mt-16 sm:py-11">
-            <div className={kicker}>How I work</div>
-            <blockquote className="mt-4 max-w-3xl font-serif text-xl italic leading-relaxed sm:text-2xl">
-              “It is useless to quantify uncertainty without a strategy to reduce it.”
-            </blockquote>
           </section>
 
           {showNotes && (
@@ -99,7 +122,7 @@ const Consulting = () => {
 
           <section className="mt-14 sm:mt-16">
             <div className={kicker}>Also written</div>
-            <div className="mt-6 grid grid-cols-1 md:grid-cols-3 gap-8 md:gap-10">
+            <div className="mt-6 grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-4 gap-8 md:gap-10">
               {WRITING.map((item) => (
                 <article key={item.title}>
                   <div className="font-mono text-[11px] uppercase tracking-[0.18em] text-[hsl(var(--muted-ink))]">
@@ -119,7 +142,7 @@ const Consulting = () => {
           </section>
 
           <p className="mt-14 font-serif text-[15px] text-[hsl(var(--muted-ink))]">
-            Augusto Gonzalez-Bonorino is an economist (ASU) and the author of cvprofiles.{' '}
+            Augusto González-Bonorino is an economist (ASU) and the author of cvprofiles.{' '}
             <Link
               to="/academic"
               className="text-[hsl(var(--oxblood))] underline decoration-[hsl(var(--oxblood)/0.35)] underline-offset-4 hover:decoration-[hsl(var(--oxblood))]"
@@ -134,6 +157,10 @@ const Consulting = () => {
               <DecisionForm />
             </div>
           </section>
+
+          <p className="mt-14 font-serif text-[14px] italic text-[hsl(var(--muted-ink))]">
+            Based in Tucumán, Argentina (UTC−3). Working with teams in the Americas and Europe.
+          </p>
         </main>
 
         <Footer />

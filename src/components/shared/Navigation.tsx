@@ -98,31 +98,25 @@ export function Navigation() {
   };
 
   return (
-    <nav className="fixed top-0 inset-x-0 z-50 bg-background/70 backdrop-blur-xl backdrop-saturate-150 hairline-b">
+    <nav className="nav-cream fixed top-0 inset-x-0 z-50 bg-background/80 text-foreground backdrop-blur-xl backdrop-saturate-150 hairline-b">
       <div className="max-w-6xl mx-auto px-4 sm:px-6 lg:px-8">
         <div className="flex items-center justify-between h-14">
           <Link
             to="/"
             className="group flex items-baseline gap-2 text-sm tracking-tight text-foreground min-h-[44px] py-2"
           >
-            <span
-              className={`whitespace-nowrap ${
-                isAcademic
-                  ? 'font-serif text-[14px] sm:text-base italic'
-                  : 'font-mono text-[12px] sm:text-[13px]'
-              }`}
-            >
-              <span className="sm:hidden">A. G-B</span>
+            <span className="whitespace-nowrap font-serif italic text-[13px] sm:text-base">
+              <span className="sm:hidden">González-Bonorino</span>
               <span className="hidden sm:inline">A. González-Bonorino</span>
             </span>
 
           </Link>
 
-          <div ref={actionsRef} className="relative flex items-center gap-3 sm:gap-5 shrink-0">
+          <div ref={actionsRef} className="relative flex items-center gap-2 sm:gap-5 shrink-0">
             <Link
               ref={consultingRef}
               to="/consulting"
-              className={`relative font-serif text-[15px] transition-colors ${
+              className={`relative font-serif text-[14px] sm:text-[15px] transition-colors ${
                 isConsulting
                   ? 'text-[hsl(var(--oxblood))]'
                   : 'text-[hsl(var(--muted-ink))] hover:text-[hsl(var(--oxblood))]'

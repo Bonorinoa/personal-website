@@ -21,7 +21,7 @@ const Academic = () => {
   }, [isLoading, mode, setMode]);
 
   const education = sortByDate(getArtifactsBySection('education'));
-  const experience = sortByDate(getArtifactsBySection('experience'));
+  const experience = [...getArtifactsBySection('experience')].sort((a, b) => b.date.localeCompare(a.date));
   const teaching = sortByDate(getArtifactsBySection('teaching'));
   const publications = sortByDate(getArtifactsBySection('publications'));
   
@@ -32,7 +32,9 @@ const Academic = () => {
   const formatDateRange = (start: string, end?: string, forceUpper = false) => {
     const fmt = (d: string) => {
       if (d === 'current') return 'Present';
-      const date = new Date(d);
+      const m = /^(\d{4})-(\d{2})$/.exec(d);
+      if (!m) return d; // free text ("Summer 2025") or a bare year
+      const date = new Date(Number(m[1]), Number(m[2]) - 1, 1);
       const formatted = date.toLocaleDateString('en-US', { month: 'short', year: 'numeric' });
       return forceUpper ? formatted.toUpperCase() : formatted;
     };
@@ -86,12 +88,12 @@ const Academic = () => {
 
             <div className="mt-8 max-w-2xl space-y-4 text-[15px] leading-relaxed text-foreground/85">
               <p>
-                Born in Salta, raised in Ushuaia, and grew up in Tucuman; up and down Argentina with two great geologists to teach me about the world 🇦🇷{`\u00a0`}
+                Born in Salta, raised in Ushuaia and Tucumán, with two geologists as my first teachers.
                 <br /><br />
                 I work at the intersection of applied micro-econometrics, experimental economics, and large language models studying how to operationalize open-source models to support quantitative social science research at EconLLM Lab.
               </p>
               <p className="text-muted-foreground">
-                My approach to economic modeling is computational with complexity science features. I am fascinated by artificial societies as a genereal scientific instrument to study the evolution of cultural norms and preferences over time. This means I mostly live out-of-equilibrium and spend my time running cool NetLogo animations.{`\u00a0`}
+                My approach to economic modeling is computational with complexity science features. I am fascinated by artificial societies as a general scientific instrument to study the evolution of cultural norms and preferences over time. This means I mostly live out-of-equilibrium and spend my time running NetLogo simulations.{`\u00a0`}
               </p>
             </div>
 
@@ -158,13 +160,13 @@ const Academic = () => {
           {/* Sections */}
           <Section title="Education" collapsible defaultOpen>
             {education.map((e) => (
-              <SectionItem key={e.id} title={e.title} subtitle={e.subtitle} organization={e.organization} location={e.location} date={formatDateRange(e.date, e.endDate)} details={e.details} />
+              <SectionItem key={e.id} title={e.title} subtitle={e.subtitle} organization={e.organization} location={e.location} date={e.displayDate ?? formatDateRange(e.date, e.endDate)} details={e.details} />
             ))}
           </Section>
 
           <Section title="Research & Work" collapsible defaultOpen>
             {experience.map((x) => (
-              <SectionItem key={x.id} title={x.title} organization={x.organization} location={x.location} date={formatDateRange(x.date, x.endDate)} summary={x.summary} details={x.details} links={x.links?.website ? [{ label: 'Website', url: x.links.website }] : undefined} />
+              <SectionItem key={x.id} title={x.title} organization={x.organization} location={x.location} date={x.displayDate ?? formatDateRange(x.date, x.endDate)} summary={x.summary} details={x.details} links={x.links?.website ? [{ label: 'Website', url: x.links.website }] : undefined} />
             ))}
           </Section>
 

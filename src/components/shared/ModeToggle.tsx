@@ -15,8 +15,8 @@ export function ModeToggle({ activeOverride }: ModeToggleProps) {
   const active = activeOverride === undefined ? inferredActive : activeOverride;
 
   const options: Array<{ key: 'academic' | 'build'; to: string; label: string; font: string }> = [
-    { key: 'academic', to: '/academic', label: 'Resume', font: 'font-serif italic' },
-    { key: 'build', to: '/build', label: 'Portfolio', font: 'font-mono tracking-[0.14em] uppercase text-[11px]' },
+    { key: 'academic', to: '/academic', label: 'Resume', font: 'font-serif' },
+    { key: 'build', to: '/build', label: 'Portfolio', font: 'font-serif' },
   ];
 
   return (
@@ -46,7 +46,7 @@ export function ModeToggle({ activeOverride }: ModeToggleProps) {
             to={opt.to}
             role="tab"
             aria-selected={isActive}
-            className="relative z-10 px-4 sm:px-5 h-8 inline-flex items-center justify-center text-[13px] leading-none"
+            className="relative z-10 px-2.5 sm:px-5 h-8 inline-flex items-center justify-center text-[14px] sm:text-[15px] leading-none"
           >
             {isActive && (
               <motion.span

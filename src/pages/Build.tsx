@@ -90,7 +90,7 @@ const Build = () => {
             </h2>
 
             {/* Filter bar */}
-            <div className="flex items-center justify-between gap-4 flex-wrap mb-2">
+            <div className="flex items-center justify-between gap-4 flex-wrap mb-2 [&>*]:min-w-0 [&>*]:max-w-full">
               <TagLegend activeTag={activeTag} onTagSelect={setActiveTag} />
               <LastSynced />
             </div>

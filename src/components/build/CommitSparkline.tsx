@@ -42,6 +42,9 @@ export function CommitSparkline({ owner, repo, weeks = 52, className }: Props) {
   const hovered = hover != null ? slice[hover] : null;
   const isError = status === 'error';
 
+  // Nothing to chart: hide the block entirely rather than draw an empty strip.
+  if (status === 'ready' && total === 0) return null;
+
   return (
     <div className={className}>
       <div className="flex items-end justify-between mb-1">

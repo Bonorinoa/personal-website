@@ -33,9 +33,11 @@ const GROUPS: { key: PubType; label: string }[] = [
   { key: 'chapter', label: 'Book chapters' },
   { key: 'proceedings', label: 'Conference proceedings' },
   { key: 'conference', label: 'Conference presentations' },
-  { key: 'working-paper', label: 'Working papers & essays' },
-  { key: 'essay', label: 'Working papers & essays' },
-  { key: 'replication', label: 'Working papers & essays' },
+  { key: 'preregistration', label: 'Working papers and preregistrations' },
+  { key: 'working-paper', label: 'Working papers and preregistrations' },
+  { key: 'essay', label: 'Working papers and preregistrations' },
+  { key: 'replication', label: 'Working papers and preregistrations' },
+  { key: 'public-writing', label: 'Public writing' },
 ];
 
 
@@ -89,7 +91,7 @@ export function PublicationList({ publications }: PublicationListProps) {
                     {pub.title}
                   </h4>
                   <p className="text-xs text-muted-foreground mt-1 flex flex-wrap items-center gap-x-2">
-                    <span className="font-mono tabular-nums">{yearOf(pub) || '—'}</span>
+                    <span className="font-mono tabular-nums">{pub.displayDate ?? (yearOf(pub) || '—')}</span>
                     {pub.organization && (
                       <>
                         <span aria-hidden>·</span>

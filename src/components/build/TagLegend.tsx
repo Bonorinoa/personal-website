@@ -9,7 +9,7 @@ interface TagLegendProps {
 }
 
 export function TagLegend({ activeTag, onTagSelect }: TagLegendProps) {
-  const tags = Object.entries(TAG_DEFINITIONS) as [CollaborationTag, { ratio: string; description: string }][];
+  const tags = Object.entries(TAG_DEFINITIONS) as [CollaborationTag, { label: string; ratio: string; description: string }][];
 
   const baseBtn =
     'font-mono text-xs uppercase tracking-[0.12em] px-3 py-2 border transition-colors min-h-[40px] whitespace-nowrap shrink-0';
@@ -17,7 +17,7 @@ export function TagLegend({ activeTag, onTagSelect }: TagLegendProps) {
   const on = 'border-cobalt bg-cobalt text-white';
 
   return (
-    <div className="mb-10 hairline-b pb-6">
+    <div className="mb-10 hairline-b pb-6 min-w-0 max-w-full">
       <div className="font-mono text-[11px] uppercase tracking-[0.18em] text-muted-foreground mb-3">
         Filter / collaboration mode
       </div>
@@ -49,7 +49,7 @@ export function TagLegend({ activeTag, onTagSelect }: TagLegendProps) {
 }
 
 function formatTagName(tag: CollaborationTag): string {
-  return tag.split('-').map((w) => w.charAt(0).toUpperCase() + w.slice(1)).join(' ');
+  return TAG_DEFINITIONS[tag]?.label ?? tag;
 }
 
 interface TagBadgeProps {

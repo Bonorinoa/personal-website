@@ -1,4 +1,4 @@
-import { useRef, useState } from 'react';
+import { useEffect, useRef, useState } from 'react';
 import { Button } from '@/components/ui/button';
 import { DEMOS_LINE, METHOD_ESSAY_LINK, NODES, type ConsultingNode } from '@/data/consulting';
 
@@ -72,6 +72,17 @@ export function NomologicalNet() {
   const [active, setActive] = useState<ConsultingNode['id']>('02');
   const current = nodeById(active);
   const itemRefs = useRef<Record<string, HTMLDivElement | null>>({});
+  // Render the stage panel in exactly one place so its heading appears once.
+  const [isDesktop, setIsDesktop] = useState(
+    () => typeof window !== 'undefined' && window.matchMedia('(min-width: 768px)').matches,
+  );
+  useEffect(() => {
+    const mq = window.matchMedia('(min-width: 768px)');
+    const onChange = () => setIsDesktop(mq.matches);
+    onChange();
+    mq.addEventListener('change', onChange);
+    return () => mq.removeEventListener('change', onChange);
+  }, []);
 
   if (!current) return null;
 
@@ -103,7 +114,7 @@ export function NomologicalNet() {
                   className={`h-auto min-h-[64px] md:min-h-[92px] w-full justify-start whitespace-normal rounded-[2px] border bg-[hsl(var(--paper))] px-4 py-3 text-left hover:bg-[hsl(var(--paper))] hover:text-foreground focus-visible:ring-[hsl(var(--oxblood))] ${
                     isActive
                       ? 'border-[hsl(var(--oxblood))] opacity-100 shadow-[5px_5px_0_0_hsl(var(--oxblood)/0.16)]'
-                      : 'border-[hsl(var(--rule))] opacity-50 hover:opacity-75'
+                      : 'border-[hsl(var(--rule))] opacity-70 hover:opacity-100 hover:border-[hsl(var(--oxblood)/0.5)] hover:shadow-[3px_3px_0_0_hsl(var(--oxblood)/0.1)]'
                   }`}
                 >
                   <span className="grid w-full grid-cols-[2rem_1fr] gap-x-3">
@@ -116,7 +127,7 @@ export function NomologicalNet() {
                     </span>
                   </span>
                 </Button>
-                {isActive && (
+                {isActive && !isDesktop && (
                   <div
                     id={panelId}
                     className="md:hidden mt-3 rounded-[2px] border border-[hsl(var(--rule))] bg-[hsl(var(--paper))] p-5"
@@ -138,7 +149,7 @@ export function NomologicalNet() {
 
       <div className="hidden md:flex min-h-0 md:min-h-[460px] items-center bg-[hsl(var(--paper))] p-5 sm:p-9 lg:p-12">
         <div className="w-full" aria-live="polite">
-          <StagePanel node={current} />
+          {isDesktop && <StagePanel node={current} />}
         </div>
       </div>
     </div>

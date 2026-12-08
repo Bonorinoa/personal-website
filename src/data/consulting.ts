@@ -95,6 +95,43 @@ export const WRITING: WritingItem[] = [
     href: 'https://www.lagaceta.com.ar/nota/1153651/opinion/cartas-lectores-verificacion-social.html',
     blurb: 'Opinion writing in La Gaceta (Tucumán) on checking claims against local context and public data.',
   },
+  {
+    kind: 'Preregistration',
+    title: 'LADT Colombia (OSF, 2026)',
+    href: 'https://doi.org/10.17605/OSF.IO/U9TZM',
+    blurb: 'A 1,000-person digital-twin panel, with every analysis fixed before fieldwork. Co-author.',
+  },
+];
+
+export interface WorkWay {
+  title: string;
+  who: string;
+  what: string;
+  format: string;
+  linkLabel: string;
+  href: string;
+  external?: boolean;
+}
+
+/** Routing only: Perwell keeps its own site and discovery call. */
+export const WORK_WAYS: WorkWay[] = [
+  {
+    title: 'Independent review',
+    who: 'A research lead or data team about to act on one number.',
+    what: 'I review whether the evidence supports the decision, with the criteria fixed before the result.',
+    format: 'A 20-minute call, then a short written memo.',
+    linkLabel: 'Start a review ↓',
+    href: '#decision',
+  },
+  {
+    title: 'With Perwell Group',
+    who: 'Organizations that need well-being or engagement measured and acted on, not just reviewed.',
+    what: "I'm a co-founder of Perwell Group, a small team that combines executive coaching, organizational research and AI. My part is measurement: turning text, audio and survey data into validated measures of subjective outcomes.",
+    format: 'Diagnostic studies, analytics and AI-supported measurement, run by the team.',
+    linkLabel: 'perwellgroup.com ↗',
+    href: 'https://perwellgroup.com/',
+    external: true,
+  },
 ];
 
 export const METHOD_ESSAY_LINK = 'https://augustogbonorino.substack.com/p/construct-identified-inference';

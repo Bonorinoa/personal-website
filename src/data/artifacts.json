@@ -79,19 +79,18 @@
     {
       "id": "edu-asu-phd",
       "type": "education",
-      "title": "MSc in Economics (PhD track)",
-      "subtitle": "Terminal degree · GPA: 3.4/4.0 · Specialization: Microeconometrics and AI",
+      "title": "M.S. in Economics",
+      "subtitle": "Entered the Ph.D. program; completing with the M.S. · Specialization: microeconometrics and AI",
       "organization": "Arizona State University",
       "location": "Tempe, AZ",
       "date": "2025-08",
       "endDate": "2026-12",
-      "summary": "Graduate training in economics with a focus on microeconomic theory and AI. Passed the microeconomics qualifying exam; continuing to the terminal MSc.",
+      "summary": "Passed the microeconomics qualifying exam.",
       "mode_visibility": "academic",
       "section": "education",
       "featured": true,
       "details": [
-        "Passed microeconomics qualifier as culminating event",
-        "Coursework and research in microeconomic theory, mechanism design, discrete choice econometric models, and dynamic programming methods. "
+        "Coursework: microeconomic theory, mechanism design, discrete-choice econometrics, dynamic programming."
       ]
     },
     {
@@ -132,15 +131,36 @@
     {
       "id": "edu-cofc-bsc",
       "type": "education",
-      "title": "BSc in Economics (Honors)",
-      "subtitle": "GPA: 3.6/4.0",
+      "title": "Undergraduate study in economics, Honors College",
+      "subtitle": "Transferred to Marist College",
       "organization": "College of Charleston",
       "location": "Charleston, SC",
       "date": "2018-08",
       "endDate": "2019-05",
-      "summary": "Undergraduate honors studies in economics.",
+      "summary": "Undergraduate study in economics at the Honors College.",
       "mode_visibility": "academic",
       "section": "education"
+    },
+    {
+      "id": "role-oxford-ttm",
+      "type": "role",
+      "title": "Research Assistant to Prof. Raymond Duch",
+      "organization": "Talking to Machines, Nuffield College, University of Oxford",
+      "location": "Remote",
+      "date": "2026-10",
+      "endDate": "current",
+      "summary": "LADT Colombia study with the Inter-American Development Bank: a preregistered digital-twin panel of 1,000 Colombians built from surveys, AI-conducted interviews and consented social-media summaries.",
+      "details": [
+        "Built the prompting (M1) twin pipeline and scored the pilot twins against held-out human answers.",
+        "Co-author of the preregistration (OSF Registries, Nov 2026)."
+      ],
+      "links": {
+        "website": "https://doi.org/10.17605/OSF.IO/U9TZM"
+      },
+      "mode_visibility": "academic",
+      "section": "experience",
+      "featured": true,
+      "year": 2026
     },
     {
       "id": "role-econllm-lab",
@@ -153,7 +173,7 @@
       "summary": "Pioneered a new lab with Dr. Monica Capra to explore the intersection of language models with experimental economics and evaluate AI agents as computational engines of human behavior.",
       "details": [
         "Our flagship project, Synthetic Cultural Agents, focuses on producing new methodologies to generate valid measures of Culture understood as a composite latent variable.",
-        "Assisted in drafting grants to fund research projects and research assistants,.",
+        "Assisted in drafting grants to fund research projects and research assistants.",
         "Led the development of the lab, curated educational resources to onboard students, and helped establish formal partnerships with external groups such as Oxford’s Talking To Machines and Busara’s Behavioral Research and Academic Engagements (BRACE).",
         "Hosted workshops on LLM applications in experimental economics, best practices for human-agent collaboration in education, and open-source AI tools to augment research workflows. "
       ],
@@ -195,7 +215,7 @@
       "id": "role-jdpower",
       "type": "role",
       "title": "Data Science and Causal Inference Consultant",
-      "organization": "JD Power",
+      "organization": "J.D. Power",
       "location": "Remote · Michigan",
       "date": "2025-05",
       "endDate": "2025-07",
@@ -206,7 +226,8 @@
       ],
       "mode_visibility": "academic",
       "section": "experience",
-      "featured": true
+      "featured": true,
+      "displayDate": "Summer 2025"
     },
     {
       "id": "role-cjl",
@@ -229,7 +250,7 @@
       "id": "role-marist-ds",
       "type": "role",
       "title": "Lead AI Student Analyst",
-      "organization": "Data Science Department, Marist University",
+      "organization": "Data Science Department, Marist College",
       "location": "Poughkeepsie, NY",
       "date": "2020-09",
       "endDate": "2022-05",
@@ -275,16 +296,14 @@
     {
       "id": "teaching-pomona",
       "type": "role",
-      "title": "Full-Time Visiting Lecturer",
-      "organization": "Pomona College",
+      "title": "Full-Time Visiting Lecturer (2024–25); Lecturer (Fall 2023)",
+      "organization": "Department of Economics, Pomona College",
       "location": "Claremont, CA",
-      "date": "2024-07",
-      "endDate": "2025-06",
-      "summary": "Teaching undergraduate economics courses with R programming components. Taught and mentored over 200 students across seven courses.",
+      "date": "2023-09",
+      "endDate": "2025-05",
       "details": [
-        "Designed and delivered four sections of ECON101: Intermediate Macroeconomics, two sections of ECON 57: Economic Statistics with R, and one section of ECON 167: Econometrics with Linear Algebra.",
-        "Mentored 200+ students across the seven courses",
-        "Integrated R programming components into the curriculum, complementing Stata lectures."
+        "ECON 101 Intermediate Macroeconomics (four sections); ECON 167 Econometrics with Linear Algebra; ECON 57 Economic Statistics with R (two sections, Fall 2023).",
+        "Seven sections and more than 200 students. Added R programming to every course."
       ],
       "mode_visibility": "academic",
       "section": "teaching",
@@ -293,8 +312,8 @@
     {
       "id": "pub-book-chapter-2025",
       "type": "paper",
-      "title": "Enhancing well-being by leveraging artificial intelligence in coaching practices",
-      "organization": "In J. Passmore (Ed.), The Health and Wellbeing Coaches' Handbook · Taylor & Francis Publishing",
+      "title": "Artificial intelligence coaching for wellbeing",
+      "organization": "In The Health and Wellbeing Coaches' Handbook (ch. 28) · Routledge",
       "date": "2024",
       "year": 2024,
       "summary": "Book chapter exploring how AI can be integrated into coaching practices to enhance well-being outcomes.",
@@ -302,25 +321,28 @@
         "Authors: Olafsson, B., Martin, D., & Gonzalez-Bonorino, A."
       ],
       "links": {
-        "paper": "https://www.taylorfrancis.com/chapters/edit/10.4324/9781003319016-28/artificial-intelligence-coaching-wellbeing-bergsveinn-olafsson-danny-martin-augusto-gonzalez-bonorino"
+        "paper": "https://doi.org/10.4324/9781003319016-28"
       },
       "mode_visibility": "academic",
       "section": "publications",
       "featured": true,
       "citations": 2,
-      "pubType": "chapter"
+      "pubType": "chapter",
+      "source_ids": {
+        "doi": "10.4324/9781003319016-28"
+      }
     },
     {
       "id": "pub-ssrn-llm-weird-2024",
       "type": "paper",
-      "title": "LLMs can model non-WEIRD societies: Experiments with Synthetic Cultural Agents",
-      "organization": "Accepted for publication in Research in Experimental Economics, Vol. 23: Artificial Intelligence and Experimental Methods",
+      "title": "LLMs Model Non-WEIRD Populations: Experiments with Synthetic Cultural Agents",
+      "organization": "Forthcoming, Research in Experimental Economics, Vol. 23",
       "date": "2025",
       "year": 2025,
       "summary": "Empirical study evaluating how large language models can simulate non-WEIRD populations for experimental economics research.",
       "details": [
         "Authors: Gonzalez-Bonorino, A., Capra, M. C., & Pantoja, E.",
-        "Accepted for publication in Research in Experimental Economics, Vol. 23: Artificial Intelligence and Experimental Methods",
+        "Forthcoming, Research in Experimental Economics, Vol. 23",
         "arXiv: 2501.06834"
       ],
       "links": {
@@ -403,7 +425,8 @@
       "mode_visibility": "academic",
       "section": "publications",
       "citations": 3,
-      "pubType": "proceedings"
+      "pubType": "proceedings",
+      "year": 2022
     },
     {
       "id": "pub-csedu-smart-surveys-2023",
@@ -772,7 +795,7 @@
       "title": "Kevin ODQA System",
       "organization": "Marist College Data Science",
       "date": "2022",
-      "summary": "Open-source Open Domain Question-Answering system for college information retrieval. Led team of 5 students + 2 faculty, achieving 100% cost savings.",
+      "summary": "Open-source Open Domain Question-Answering system for college information retrieval. Led team of 5 students + 2 faculty, achieving about 80% lower cost than the previous system.",
       "details": [
         "Fine-tuned BERT, ELECTRA, and RoBERTa on custom Q&A dataset",
         "Implemented sparse and dense retrieval pipelines",
@@ -818,7 +841,7 @@
       "title": "Personal Website",
       "organization": "Self",
       "date": "2024",
-      "summary": "This website - a dual-mode personal site showcasing academic work and AI collaboration transparency with structured task matrices.",
+      "summary": "This website: a resume, a portfolio of open-source projects with their GitHub commit history, and a consulting page for independent methods review.",
       "tags": [
         "vibe-coded"
       ],
@@ -909,7 +932,7 @@
       "organization": "Unpublished essay · code and data on GitHub",
       "org": "Personal",
       "date": "2025",
-      "year": 2026,
+      "year": 2025,
       "summary": "An authored analytical essay arguing that sustained development hinges on institutional adaptability — adaptive efficiency plus credible commitments — rather than regime type, read through the paired cases of Argentina and Singapore. Ships with an R Markdown appendix that reproduces every figure and statistic cited in the text from Maddison Project GDP per capita and Polity5 regime series.",
       "mode_visibility": "both",
       "links": {
@@ -1026,7 +1049,7 @@
       "year": 2022,
       "summary": "A Cohere-powered conversational assistant for healthcare intake — combining a custom conversant persona with grounded QA to help process patients, extract information for forms, and answer common-knowledge questions. Built with a six-person team as an exploration of virtual advisors for underserved regions.",
       "details": [
-        "Team: Shambhavi Mishra, Augusto Gonzalez Bonorino, Mostafa Azazy, rebelgiri, Darrell Keller, Hugo Adolfsson"
+        "Team: Shambhavi Mishra, Augusto González-Bonorino, Mostafa Azazy, rebelgiri, Darrell Keller, Hugo Adolfsson"
       ],
       "tags": [
         "ai-assisted"
@@ -1119,6 +1142,59 @@
         "assisted": "My hermes agent drove pipeline implementation, training scripts, and evaluation harness against that specification; the human/agent split is visible in the commit history.",
         "verification": "Four distinct checks separate synthetic-label recovery, cross-text anchor transfer, human cross-survey coherence, and direct model–human agreement; the repository preserves the committed outputs and frozen runs behind the reported results."
       }
+    },
+    {
+      "id": "pub-ladt-prereg-2026",
+      "type": "paper",
+      "pubType": "preregistration",
+      "year": 2026,
+      "date": "2026-11",
+      "title": "The Latin America Digital Twin (LADT) Study: Pre-Registered Construction and Evaluation of a Twin Panel of 1,000 Colombians",
+      "organization": "OSF Registries",
+      "summary": "Preregistration of a 1,000-person digital-twin panel of Colombians.",
+      "details": [
+        "Authors: Duch, R., Batistoni, T., Di Landro, G., Gonzalez-Bonorino, A., Swaminathan, C., Scartascini, C., & Mejía Becerra, G."
+      ],
+      "links": {
+        "paper": "https://doi.org/10.17605/OSF.IO/U9TZM"
+      },
+      "source_ids": {
+        "doi": "10.17605/OSF.IO/U9TZM"
+      },
+      "mode_visibility": "academic",
+      "section": "publications"
+    },
+    {
+      "id": "writing-lagaceta-2026",
+      "type": "paper",
+      "pubType": "public-writing",
+      "year": 2026,
+      "date": "2026-09",
+      "displayDate": "Sep 2026",
+      "title": "Letter on social verification and deepfakes",
+      "organization": "La Gaceta (Tucumán)",
+      "summary": "Letter to the editor.",
+      "links": {
+        "paper": "https://www.lagaceta.com.ar/nota/1153651/opinion/cartas-lectores-verificacion-social.html"
+      },
+      "mode_visibility": "academic",
+      "section": "publications"
+    },
+    {
+      "id": "writing-substack-cii-2026",
+      "type": "paper",
+      "pubType": "public-writing",
+      "year": 2026,
+      "date": "2026-08",
+      "displayDate": "Aug 2026",
+      "title": "Construct-identified inference",
+      "organization": "Substack",
+      "summary": "Essay on measurement, specification and sampling uncertainty.",
+      "links": {
+        "paper": "https://augustogbonorino.substack.com/p/construct-identified-inference"
+      },
+      "mode_visibility": "academic",
+      "section": "publications"
     }
   ]
 }

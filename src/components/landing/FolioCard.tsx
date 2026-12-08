@@ -65,7 +65,7 @@ export function FolioCard({
             />
             {/* Legibility veil — strongest behind the text at the bottom, clear at the top */}
             <div
-              className="absolute inset-0 bg-gradient-to-t from-[hsl(var(--paper))]/90 via-[hsl(var(--paper))]/35 to-transparent transition-opacity duration-500 group-hover:opacity-80"
+              className="absolute inset-0 bg-[hsl(var(--paper))]/80 transition-opacity duration-500 group-hover:opacity-75"
               aria-hidden
             />
           </>
@@ -152,10 +152,8 @@ export function FolioCard({
             ) : (
               <>
                 <span className="h-px w-10 bg-ink/40" />
-                <span className="flex items-center gap-[3px]" aria-hidden>
-                  {[0, 1, 2].map((i) => (
-                    <span key={i} className="w-px h-2 bg-ink/40 group-hover:bg-oxblood/70 transition-colors" />
-                  ))}
+                <span className="font-mono text-xs text-ink/45 leading-none group-hover:text-oxblood/80 transition-colors" aria-hidden>
+                  /
                 </span>
                 <span className="h-px w-6 bg-ink/25" />
               </>

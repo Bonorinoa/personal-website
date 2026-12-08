@@ -13,7 +13,7 @@ const PRINCIPLES = [
   },
   {
     label: 'Open-source by default',
-    body: 'Every person should own their intelligence; I strive to build workflows optimized for local AI, design systems that are auditable, and ship public tools for educators and researchers.\u00a0',
+    body: 'I default to open-source and local models, so the work stays auditable and reusable by educators and researchers.',
   },
 ];
 

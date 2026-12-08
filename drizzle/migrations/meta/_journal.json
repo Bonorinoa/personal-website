@@ -1,0 +1,13 @@
+{
+  "version": "7",
+  "dialect": "postgresql",
+  "entries": [
+    {
+      "idx": 0,
+      "version": "7",
+      "when": 1796706779810,
+      "tag": "0000_artifacts_scoped_public_read",
+      "breakpoints": true
+    }
+  ]
+}

@@ -94,7 +94,7 @@ const Academic = () => {
                 I work at the intersection of applied micro-econometrics, experimental economics, and large language models studying how to operationalize open-source models to support quantitative social science research at EconLLM Lab.
               </p>
               <p className="text-muted-foreground">
-                My approach to economic modeling is computational with complexity science features. I am fascinated by artificial societies as a general scientific instrument to study the evolution of cultural norms and preferences over time. This means I mostly live out-of-equilibrium and spend my time running NetLogo simulations.{`\u00a0`}
+                My approach to economic modeling is computational with complexity science features. I am fascinated by artificial societies as a general scientific instrument to study the evolution of cultural norms and preferences over time. This means I mostly live out-of-equilibrium and spend my time running simulations.{`\u00a0`}
               </p>
             </div>
 

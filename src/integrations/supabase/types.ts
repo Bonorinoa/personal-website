@@ -42,6 +42,7 @@ export type Database = {
           updated_at: string
           year: number | null
         }
+        ComputedFields: never
         Insert: {
           collaboration_breakdown?: Json | null
           created_at?: string
@@ -117,6 +118,7 @@ export type Database = {
           status: string
           updated_at: string
         }
+        ComputedFields: never
         Insert: {
           cost: string
           created_at?: string
@@ -152,6 +154,7 @@ export type Database = {
           status: string
           suggested_artifact: Json | null
         }
+        ComputedFields: never
         Insert: {
           created_at?: string
           discovered_at?: string

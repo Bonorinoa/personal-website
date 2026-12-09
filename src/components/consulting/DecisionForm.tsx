@@ -147,7 +147,7 @@ export function DecisionForm() {
             type="text"
             value={deadline}
             onChange={(e) => setDeadline(e.target.value)}
-            placeholder="e.g. Board meeting on March 14, report goes out end of quarter"
+            placeholder="e.g. board meeting, 15 Jan"
             className={inputClass}
           />
         </div>

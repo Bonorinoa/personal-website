@@ -78,8 +78,7 @@ export function FolioCard({
         <div className="relative z-10 flex items-start justify-between">
           <span
             className={
-              'font-mono text-[10px] uppercase tracking-[0.28em] text-ink/55 ' +
-              (isAcademic ? '' : 'group-hover:text-oxblood transition-colors')
+              'font-mono text-[10px] uppercase tracking-[0.28em] text-ink'
             }
           >
             {label}

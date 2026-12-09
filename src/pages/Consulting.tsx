@@ -5,7 +5,7 @@ import { Navigation } from '@/components/shared/Navigation';
 import { Footer } from '@/components/shared/Footer';
 import { NomologicalNet } from '@/components/consulting/NomologicalNet';
 import { DecisionForm } from '@/components/consulting/DecisionForm';
-import { INTRO, NOTES, WHAT_YOU_GET, WRITING, WORK_WAYS } from '@/data/consulting';
+import { NOTES, WHAT_YOU_GET, WRITING, WORK_WAYS } from '@/data/consulting';
 
 const kicker = 'font-mono text-[11px] uppercase tracking-[0.22em] text-[hsl(var(--oxblood))]';
 
@@ -39,7 +39,7 @@ const Consulting = () => {
 
         <main className="max-w-5xl mx-auto px-4 sm:px-6 lg:px-8 pt-20 sm:pt-28 pb-8">
           <header>
-            <div className={kicker}>§ Independent review</div>
+            <div className={kicker}>§ Methods review</div>
             <h1
               className="mt-5 font-serif font-medium leading-[1.05] tracking-tight"
               style={{ fontSize: 'clamp(2.4rem, 6vw, 3.8rem)' }}
@@ -87,9 +87,9 @@ const Consulting = () => {
             </p>
           </section>
 
-          <p className="mt-10 mb-8 max-w-[60ch] font-serif text-[15px] text-[hsl(var(--muted-ink))]">{INTRO}</p>
-
-          <NomologicalNet />
+          <div className="mt-10">
+            <NomologicalNet />
+          </div>
 
           <section className="mt-10 border-t border-[hsl(var(--rule))] pt-6">
             <div className={kicker}>What you get</div>
@@ -122,20 +122,20 @@ const Consulting = () => {
 
           <section className="mt-14 sm:mt-16">
             <div className={kicker}>Also written</div>
-            <div className="mt-6 grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-4 gap-8 md:gap-10">
+            <div className="mt-6 grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-4 gap-x-8 md:gap-x-10 gap-y-8 lg:gap-y-2">
               {WRITING.map((item) => (
-                <article key={item.title}>
+                <article key={item.title} className="lg:row-span-3 lg:grid lg:grid-rows-subgrid">
                   <div className="font-mono text-[11px] uppercase tracking-[0.18em] text-[hsl(var(--muted-ink))]">
                     {item.kind}
                   </div>
-                  <h3 className="mt-2 font-serif text-lg font-medium leading-snug">
+                  <h3 className="mt-2 lg:mt-0 font-serif text-lg font-medium leading-snug">
                     {item.href === '#' ? (
                       <span>{item.title}</span>
                     ) : (
                       <a href={item.href} target="_blank" rel="noreferrer" className="hover:text-[hsl(var(--oxblood))] transition-colors">{item.title}</a>
                     )}
                   </h3>
-                  <p className="mt-2 text-[14px] leading-relaxed text-[hsl(var(--muted-ink))]">{item.blurb}</p>
+                  <p className="mt-2 lg:mt-0 text-[14px] leading-relaxed text-[hsl(var(--muted-ink))]">{item.blurb}</p>
                 </article>
               ))}
             </div>

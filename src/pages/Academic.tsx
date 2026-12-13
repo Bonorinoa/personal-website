@@ -91,7 +91,7 @@ const Academic = () => {
               <p>
                 I was born in Salta (“la linda”) and raised in Ushuaia and Tucumán by two amazing geologists who taught me the value of deep curiosity. I spent eight years competing semi-professionally on tennis courts around the world, including Division I college tennis at the College of Charleston and Marist University. That background is part of my story and has shaped how I approach difficult questions. 🎾🇦🇷
                 <br /><br />
-                I work at the intersection of applied micro-econometrics, experimental economics, and large language models studying how to operationalize open-source models to support quantitative social science research at EconLLM Lab.
+                My work sits at the intersection of applied micro-econometrics, experimental economics, and large language models focusing on how to operationalize open-source models to support quantitative social science research at EconLLM Lab.
               </p>
               <p className="text-muted-foreground">
                 My approach to economic modeling is computational with complexity science features. I am fascinated by artificial societies as a general scientific instrument to study the evolution of cultural norms and preferences over time. This means I mostly live out-of-equilibrium and spend my time running simulations.{`\u00a0`}

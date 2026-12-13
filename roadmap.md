@@ -1,2 +1,2 @@
 # Current tasks
-All requested changes are complete. Desktop (1280px), mobile (390px) and 783px checks passed for page alignment, navigation, Consulting copy and homepage label contrast. The four writing descriptions align on desktop, and the latest build check passed.
+All requested updates are complete: the résumé download matches Resume_2027-2.pdf, existing résumé and software descriptions reflect the supplied CV, and the ASFAI Silicus project replaces Silicus TA 2.0 with repository and hosted-demo links. Desktop and 390px page checks passed, including the detail modal and exact PDF bytes. The hosted demo responds; its passcode-protected workflow was not exercised.

@@ -9,7 +9,7 @@
       "date": "2026-08",
       "year": 2026,
       "category": "software",
-      "summary": "A Python package that treats construct validity as partial identification over a menu of measurement functions. Given a researcher-authored nomological network, the engine returns the admissible measurement set M* and a construct-identified range [L,U] for a target functional — empty sets and wide ranges are reported as findings, not failures.",
+      "summary": "Open-source Python package for construct validity as partial identification: the set of admissible measures and the range of conclusions it permits. Given a researcher-authored nomological network, it reports admissible measurement sets and construct-identified ranges; empty sets and wide ranges are findings, not failures.",
       "details": [
         "Pure numpy/pandas computation over the score columns you supply: no GPU, no model weights, no API keys.",
         "A profile is always the same four plain-text files — scores, roles, a nomological network with thresholds θ, and the target functional β — so every run is fully specified, hash-stamped, and replayable.",
@@ -50,7 +50,7 @@
       "date": "2026-08",
       "year": 2026,
       "category": "software",
-      "summary": "A clean-room rebuild of LeanEcon: an economics-formalization collaborator that takes an English claim through reviewed interpretation, Lean 4 formalization, and kernel-checked verification — emitting an auditable verification bundle and replayable trace instead of a bare \"it compiles\" claim.",
+      "summary": "Takes an economic claim stated in English to a kernel-checked Lean 4 formalization, with an auditable, replayable trace. Interpretation is reviewed before formalization, and verification ships as an inspectable bundle rather than a bare “it compiles” claim.",
       "details": [
         "Current release v2.0.0 \"Phoenix\": the v1 verified workflow plus measured AI-reviewer exercise and audit-gated assist libraries (bounded revision loop, proof-skeleton contract).",
         "A claim is only labelled VERIFIED when the formal statement compiles in a pinned Lean 4 + Mathlib workspace with no sorry and passes the complete 12-check bundle validator, axiom audit included.",
@@ -80,7 +80,7 @@
       "id": "edu-asu-phd",
       "type": "education",
       "title": "M.S. in Economics",
-      "subtitle": "Entered the Ph.D. program; completing with the M.S. · Specialization: microeconometrics and AI",
+      "subtitle": "Entered the Ph.D. program; completing with the M.S.",
       "organization": "Arizona State University",
       "location": "Tempe, AZ",
       "date": "2025-08",
@@ -90,21 +90,22 @@
       "section": "education",
       "featured": true,
       "details": [
+        "Passed the microeconomics qualifying exam.",
         "Coursework: microeconomic theory, mechanism design, discrete-choice econometrics, dynamic programming."
       ]
     },
     {
       "id": "edu-cgu-ma",
       "type": "education",
-      "title": "MA in Economics",
-      "subtitle": "GPA: 4.0/4.0 · Applied Microeconomics - Experimental",
+      "title": "M.A. in Economics",
+      "subtitle": "Applied microeconomics (experimental) · GPA 4.0/4.0",
       "organization": "Claremont Graduate University",
       "location": "Claremont, CA",
       "date": "2022-08",
       "endDate": "2024-05",
       "summary": "Advanced graduate training in economics with specialization in experimental methods and computational approaches.",
       "details": [
-        "Relevant Coursework: Game Theory, Neuroeconomics, Behavioral Economics, Econometrics I & II, Mathematics for Machine Learning"
+        "Coursework: game theory, behavioral economics, neuroeconomics, econometrics I–II, mathematics for machine learning."
       ],
       "mode_visibility": "academic",
       "section": "education",
@@ -113,7 +114,7 @@
     {
       "id": "edu-marist-ba",
       "type": "education",
-      "title": "BA in Economics (Honors)",
+      "title": "B.A. in Economics (Honors)",
       "subtitle": "Summa Cum Laude · GPA: 3.93/4.0",
       "organization": "Marist College",
       "location": "Poughkeepsie, NY",
@@ -121,8 +122,7 @@
       "endDate": "2022-05",
       "summary": "Undergraduate honors degree with dual major in Economics and Data Science & Analytics.",
       "details": [
-        "Majors: Economics and Data Science & Analytics",
-        "Minor: Mathematics"
+        "Majors: Economics; Data Science & Analytics. Minor: Mathematics."
       ],
       "mode_visibility": "academic",
       "section": "education",
@@ -144,18 +144,17 @@
     {
       "id": "role-oxford-ttm",
       "type": "role",
-      "title": "Research Assistant to Prof. Raymond Duch",
+      "title": "Research Engineer to Dr. Raymond Duch",
       "organization": "Talking to Machines, Nuffield College, University of Oxford",
       "location": "Remote",
       "date": "2026-10",
       "endDate": "current",
       "summary": "LADT Colombia study with the Inter-American Development Bank: a preregistered digital-twin panel of 1,000 Colombians built from surveys, AI-conducted interviews and consented social-media summaries.",
       "details": [
-        "Built the prompting (M1) twin pipeline and scored the pilot twins against held-out human answers.",
-        "Co-author of the preregistration (OSF Registries, Nov 2026)."
+        "Designed and developed the twin construction pipeline, and the evaluation harness to score the pilot twins against held-out human answers; preregistration available online (OSF, Nov 2026)."
       ],
       "links": {
-        "website": "https://doi.org/10.17605/OSF.IO/U9TZM"
+        "website": "https://osf.io/u9tzm/overview"
       },
       "mode_visibility": "academic",
       "section": "experience",
@@ -166,16 +165,14 @@
       "id": "role-econllm-lab",
       "type": "role",
       "title": "Lead Graduate Researcher",
-      "organization": "EconLLM Lab, Claremont Graduate University",
+      "organization": "EconLLM Lab, with Prof. Monica Capra, Claremont Graduate University",
       "location": "Claremont, CA",
       "date": "2023-09",
       "endDate": "current",
-      "summary": "Pioneered a new lab with Dr. Monica Capra to explore the intersection of language models with experimental economics and evaluate AI agents as computational engines of human behavior.",
+      "summary": "Co-founded the lab to study language models as computational models of behavior using experimental frameworks.",
       "details": [
-        "Our flagship project, Synthetic Cultural Agents, focuses on producing new methodologies to generate valid measures of Culture understood as a composite latent variable.",
-        "Assisted in drafting grants to fund research projects and research assistants.",
-        "Led the development of the lab, curated educational resources to onboard students, and helped establish formal partnerships with external groups such as Oxford’s Talking To Machines and Busara’s Behavioral Research and Academic Engagements (BRACE).",
-        "Hosted workshops on LLM applications in experimental economics, best practices for human-agent collaboration in education, and open-source AI tools to augment research workflows. "
+        "Lead the Synthetic Cultural Agents project: valid measures of culture as a latent construct.",
+        "Drafted grant proposals, built onboarding for research assistants, and helped set up partnerships with Oxford’s Talking to Machines and Busara’s BRACE field lab."
       ],
       "links": {
         "website": "https://www.econllm-lab.com/"
@@ -216,14 +213,11 @@
       "type": "role",
       "title": "Data Science and Causal Inference Consultant",
       "organization": "J.D. Power",
-      "location": "Remote · Michigan",
+      "location": "Remote",
       "date": "2025-05",
       "endDate": "2025-07",
-      "summary": "Built interpretable inference models to predict client churn probability, classify high-risk accounts from outlier analysis, and identify key drivers through feature-importance analysis.",
-      "details": [
-        "Models included XGBoost, LightGBM, zero-inflated Poisson, and fixed-effects regressions",
-        "Supervised by Michael Vermillon and Stephen Crewdson; findings reported weekly to the data science team"
-      ],
+      "summary": "Built interpretable churn models (XGBoost, LightGBM, zero-inflated Poisson, fixed effects) and reported the drivers weekly to the data science team.",
+      "details": [],
       "mode_visibility": "academic",
       "section": "experience",
       "featured": true,
@@ -233,16 +227,12 @@
       "id": "role-cjl",
       "type": "role",
       "title": "Research Assistant",
-      "organization": "Computational Justice Lab, Claremont Graduate University",
+      "organization": "Computational Justice Lab, with Profs. Gregory DeAngelo and Jeffrey Borowitz, CGU",
       "location": "Claremont, CA",
       "date": "2022-09",
       "endDate": "2023-06",
-      "summary": "Collaborated with Riverside County's District Attorney Office to identify causal implications of sentencing choices from their proprietary administrative databases.",
-      "details": [
-        "Assisted the quantitative team in feature engineering and EDA",
-        "Developed panel data causal inference models",
-        "Supervised by Gregory DeAngelo and Jeffrey Borowitz; findings reported weekly to lead data scientist, and bi-weekly to principal investigator. "
-      ],
+      "summary": "Estimated panel-data causal models of sentencing interventions and recidivism probability for the Riverside County District Attorney’s Office.",
+      "details": [],
       "mode_visibility": "academic",
       "section": "experience"
     },
@@ -254,7 +244,7 @@
       "location": "Poughkeepsie, NY",
       "date": "2020-09",
       "endDate": "2022-05",
-      "summary": "Led a team of 5 students and 2 faculty in developing 'Kevin,' an Open Domain Question-Answering (ODQA) system for college information retrieval, achieving ~80% cost savings relative to prior implementation by switching the technology stack to open-source alternatives.",
+      "summary": "Led 5 students and 2 faculty building “Kevin,” an open-source question-answering system for college information, at about 80% lower cost than the previous system.",
       "details": [
         "Designed and coordinated the annotation of a custom question-answer pair dataset for fine-tuning BERT, ELECTRA, and RoBERTa on university information. ",
         "Applied NLP methods for entity extraction, sparse and dense retrieval, web crawling, and text cleaning"
@@ -303,7 +293,7 @@
       "endDate": "2025-05",
       "details": [
         "ECON 101 Intermediate Macroeconomics (four sections); ECON 167 Econometrics with Linear Algebra; ECON 57 Economic Statistics with R (two sections, Fall 2023).",
-        "Seven sections and more than 200 students. Added R programming to every course."
+        "Seven sections and more than 200 students. Added R programming to every course to teach coding best practices."
       ],
       "mode_visibility": "academic",
       "section": "teaching",
@@ -335,14 +325,14 @@
     {
       "id": "pub-ssrn-llm-weird-2024",
       "type": "paper",
-      "title": "LLMs Model Non-WEIRD Populations: Experiments with Synthetic Cultural Agents",
+      "title": "LLMs model non-WEIRD populations: Experiments with synthetic cultural agents",
       "organization": "Forthcoming, Research in Experimental Economics, Vol. 23",
       "date": "2025",
       "year": 2025,
       "summary": "Empirical study evaluating how large language models can simulate non-WEIRD populations for experimental economics research.",
       "details": [
-        "Authors: Gonzalez-Bonorino, A., Capra, M. C., & Pantoja, E.",
-        "Forthcoming, Research in Experimental Economics, Vol. 23",
+        "Authors: Gonzalez-Bonorino, A., Capra, M., & Pantoja, E.",
+        "Research in Experimental Economics, Vol. 23, forthcoming.",
         "arXiv: 2501.06834"
       ],
       "links": {
@@ -663,10 +653,10 @@
     {
       "id": "honor-ita-scholar",
       "type": "award",
-      "title": "ITA Scholar Athlete",
-      "organization": "NCAA Division 1",
+      "title": "ITA Scholar-Athlete",
+      "organization": "NCAA Division I",
       "date": "2020-2022",
-      "summary": "NCAA D1 public recognition for academic excellence as student-athlete.",
+      "summary": "NCAA Division I student-athlete; ITA Scholar-Athlete (2020, 2022).",
       "mode_visibility": "academic",
       "section": "honors"
     },
@@ -686,7 +676,7 @@
       "type": "grant",
       "title": "Research Award",
       "subtitle": "$14,000",
-      "organization": "American Institute of Economic Research",
+      "organization": "American Institute for Economic Research",
       "date": "2023",
       "summary": "Award for economic research.",
       "mode_visibility": "academic",
@@ -695,7 +685,7 @@
     {
       "id": "grant-iceland-rannis",
       "type": "grant",
-      "title": "Rannis Frae Grant",
+      "title": "Rannís Grant",
       "subtitle": "$15,000",
       "organization": "Iceland Ministry of Education",
       "date": "2024",
@@ -795,7 +785,7 @@
       "title": "Kevin ODQA System",
       "organization": "Marist College Data Science",
       "date": "2022",
-      "summary": "Open-source Open Domain Question-Answering system for college information retrieval. Led team of 5 students + 2 faculty, achieving about 80% lower cost than the previous system.",
+      "summary": "Open-source question-answering system for college information. Led 5 students and 2 faculty, at about 80% lower cost than the previous system.",
       "details": [
         "Fine-tuned BERT, ELECTRA, and RoBERTa on custom Q&A dataset",
         "Implemented sparse and dense retrieval pipelines",
@@ -951,51 +941,38 @@
       "pubType": "essay"
     },
     {
-      "id": "project-silicus-ta-2",
+      "id": "project-silicus-ta-asfai",
       "type": "project",
-      "title": "Silicus TA 2.0",
-      "organization": "Cognitio-EDU",
-      "org": "Cognitio-EDU",
-      "date": "2024",
-      "year": 2024,
-      "summary": "A Streamlit-based RAG teaching assistant that lets students chat with their course PDFs and get answers grounded in cited page excerpts. Professors manage the corpus from a protected admin console — uploading, previewing, and re-embedding materials in the browser — with OCR, embeddings, and generation handled by a cached Mistral pipeline.",
+      "title": "Silicus TA — ASFAI",
+      "organization": "American Society for AI (ASFAI) education committee",
+      "org": "Personal",
+      "date": "2026-12",
+      "year": 2026,
+      "category": "software",
+      "summary": "Lesson-planning assistant for teachers in which the AI proposes and the teacher confirms. I lead the system design and development for the American Society for AI (ASFAI) education committee; the deployed prototype records human checkpoints from objectives to published lesson versions.",
+      "details": [
+        "Silicus TA 3.0: teachers create a course, add sources, review proposed objectives, confirm a lesson plan, and explicitly publish a version. ASFAI Education is the records protocol, not the model or the LMS.",
+        "Confirmed objectives guide lesson drafting. Published versions are immutable; subsequent edits become a new version with a recorded decision trail.",
+        "The student helper answers from the teacher-published version and cites its items. Student access is currently a preview on the teacher’s own device, not cross-device course delivery.",
+        "The hosted demo requires a passcode from Augusto. Course records stay in the teacher’s browser; clearing browser storage loses them unless exported.",
+        "Latest documented production update (7 Dec 2026): a subject gate for skill-map suggestions and a “Measured so far” section. Source status and dated verification records distinguish measured checks from remaining limitations."
+      ],
       "tags": [
         "vibe-engineered"
       ],
       "mode_visibility": "build",
-      "collaboration_breakdown": {
-        "human": "Product design for the two-role UX (student chat vs. professor admin), RAG pipeline architecture (OCR → chunk → embed → cosine retrieve → prompt-pack), storage layout (per-course Parquet + meta), admin guardrails (duplicate detection, size cap, password gate), and deploy story on Streamlit Cloud.",
-        "matrix": [
-          {
-            "model": "mistral",
-            "tasks": [
-              "data-processing",
-              "translation"
-            ]
-          },
-          {
-            "model": "claude-3-sonnet",
-            "tasks": [
-              "code-generation",
-              "code-review",
-              "ux-design"
-            ]
-          }
-        ],
-        "verification": "Manual QA on citation accuracy per page, duplicate-upload and size-cap checks in the admin console, and end-to-end deployment on Streamlit Cloud with live courses."
-      },
       "links": {
-        "repo": "https://github.com/Cognitio-EDU/Silicus-TA-2.0"
+        "repo": "https://github.com/Bonorinoa/SilicusTA--ASFAI",
+        "demo": "https://silicus-ta.vercel.app"
       },
       "source_ids": {
-        "github": "Silicus-TA-2.0"
+        "github": "SilicusTA--ASFAI"
       },
       "credit": {
-        "authored": "Coded the Silicus TA 1.0 foundation by hand in 2023; 2.0 is my rearchitecture — more flexible, more efficient.",
-        "assisted": "Agent use in 1.0 was mostly research and parsing documentation. Largely outdated by 2026 standards, but revivable if anyone shows interest.",
-        "verification": "Manual QA on citation accuracy per page, duplicate-upload and size-cap checks in the admin console, and end-to-end deployment on Streamlit Cloud with live courses."
-      },
-      "category": "software"
+        "authored": "I lead system design and development for ASFAI’s education committee: the teacher-confirmation contract, named states and checkpoints, lesson-planning workflow, and publication boundaries.",
+        "assisted": "I develop the prototype with agents; the repository and dated verification records document the implementation and review work.",
+        "verification": "The repository records deterministic tests, guided walkthroughs and dated independent reviews. These are not proof of pedagogical efficacy or unrestricted production readiness; the documented student-preview, browser-storage and assessment-backstop limitations remain explicit."
+      }
     },
     {
       "id": "project-quals-arena",
@@ -1084,13 +1061,13 @@
     {
       "id": "pub-jqc-quantum-riccati-2022",
       "type": "paper",
-      "title": "Near term hybrid quantum computing solution to the matrix Riccati equations",
+      "title": "Near-term hybrid quantum computing solution to the matrix Riccati equations",
       "organization": "Journal of Quantum Computing, 4(3), 135–146",
       "date": "2022",
       "year": 2022,
       "summary": "Hybrid classical-quantum algorithm for solving matrix Riccati equations on near-term quantum hardware.",
       "details": [
-        "Authors: Bonorino, A. G., Ndiaye, M., & DeCusatis, C."
+        "Authors: Gonzalez-Bonorino, A., Ndiaye, M., & DeCusatis, C."
       ],
       "links": {
         "paper": "https://doi.org/10.32604/jqc.2022.036706"
@@ -1115,7 +1092,7 @@
       "category": "research",
       "summary": "An inspectable construction for mapping declared aggregate preference anchors into group-indexed choice policies. The current study evaluates sixteen country adapters across twenty-three World Values Survey items, separating recovery of imposed labels, transfer to new text, human cross-survey coherence, and model–human agreement.",
       "details": [
-        "Authors: Gonzalez-Bonorino, A., Biriukova, K., & Capra, M. C.",
+        "Authors: Gonzalez-Bonorino, A., Biriukova, K., & Capra, M.",
         "Country names are omitted from primary evaluation prompts, closing the prompting channel while leaving pretrained associations in the base model.",
         "The adapters recover their imposed pairwise labels; on trust, adapter scores completely separate the two GPS-sign groups and correlate 0.74 with continuous GPS trust scores.",
         "Agreement with human country ranks remains unresolved, and results across the other preference dimensions are heterogeneous: retaining an anchor does not establish human measurement validity.",

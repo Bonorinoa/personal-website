@@ -105,6 +105,11 @@ const Academic = () => {
               </div>
               <div className="text-[15px] space-y-3">
                 <p>
+                  Research Engineer to Dr. Raymond Duch at Talking to Machines,
+                  Nuffield College, University of Oxford, developing the LADT Colombia
+                  twin construction pipeline and evaluation harness.
+                </p>
+                <p>
                   Leading research on cultural alignment and multi-agent systems at{' '}
                   <a
                     href="https://www.econllm-lab.com/"

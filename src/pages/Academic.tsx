@@ -89,7 +89,7 @@ const Academic = () => {
 
             <div className="mt-8 max-w-2xl space-y-4 text-[15px] leading-relaxed text-foreground/85">
               <p>
-                Born in Salta, raised in Ushuaia and Tucumán, with two geologists as my first teachers.
+                I was born in Salta (“la linda”) and raised in Ushuaia and Tucumán by two amazing geologists who taught me the value of deep curiosity. I spent eight years competing semi-professionally on tennis courts around the world, including Division I college tennis at the College of Charleston and Marist University. That background is part of my story and has shaped how I approach difficult questions. 🎾🇦🇷
                 <br /><br />
                 I work at the intersection of applied micro-econometrics, experimental economics, and large language models studying how to operationalize open-source models to support quantitative social science research at EconLLM Lab.
               </p>

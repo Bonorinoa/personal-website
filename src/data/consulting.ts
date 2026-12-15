@@ -139,7 +139,7 @@ export const PILLARS: Pillar[] = [
       {
         title: 'Silicus TA 3.0',
         kind: 'Deployed prototype · ASFAI education committee',
-        line: "The human checkpoint in a real product: the AI drafts objectives and lesson plans, the teacher confirms each one, a published version can't change, and course records stay in the teacher's browser.",
+        line: 'A gated state machine in production: grounded in the Marble skill taxonomy (1,912 topics, 4,000 links), the AI proposes and the teacher confirms. Every decision is recorded in a browser-local provenance ledger with zero data retention.',
         note: 'The hosted demo needs a passcode, and there the source text passes through the host and a model provider; the repository says so. Self-hosting uses your own key.',
         links: [
           { label: 'Repository', href: 'https://github.com/Bonorinoa/SilicusTA--ASFAI' },

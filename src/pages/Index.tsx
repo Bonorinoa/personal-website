@@ -27,7 +27,7 @@ const Index = () => {
 
   const handleSelect = (m: Mode) => {
     setMode(m);
-    navigate(`/${m}`);
+    navigate(m === 'build' ? '/portfolio' : `/${m}`);
   };
 
   return (

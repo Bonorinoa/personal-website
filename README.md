@@ -20,7 +20,7 @@ directly in `src/data/artifacts.json`.
 ## Architecture
 
 - **Two modes, one studio.** `/academic` is a typographic CV in Fraunces;
-  `/build` is a Geist Mono project bento with transparent human/AI
+  `/portfolio` is a Geist Mono project bento with transparent human/AI
   collaboration breakdowns. Both share the same design system.
 - **Content schema** lives in `src/data/artifacts.json` and `src/data/types.ts`.
   Pages query through `src/lib/artifacts.ts`; admin queries also hit Lovable

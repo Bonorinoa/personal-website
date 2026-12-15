@@ -4,7 +4,7 @@ import { useMode } from '@/hooks/useMode';
 const pages = [
   { to: '/consulting', label: 'Consulting' },
   { to: '/academic', label: 'Resume' },
-  { to: '/build', label: 'Portfolio' },
+  { to: '/portfolio', label: 'Portfolio' },
 ] as const;
 
 export function Navigation() {
@@ -30,7 +30,7 @@ export function Navigation() {
                 {index > 0 && <span aria-hidden="true" className="text-[hsl(var(--muted-ink))]">·</span>}
                 <NavLink
                   to={to}
-                  onClick={() => setMode(to === '/build' ? 'build' : 'academic')}
+                  onClick={() => setMode(to === '/portfolio' ? 'build' : 'academic')}
                   className={({ isActive }) => `inline-flex min-h-[44px] items-center font-serif text-[13px] sm:text-[15px] transition-colors ${isActive ? 'text-[hsl(var(--oxblood))] underline decoration-[hsl(var(--oxblood)/0.5)] underline-offset-4' : 'text-[hsl(var(--muted-ink))] hover:text-[hsl(var(--oxblood))]'}`}
                 >
                   {label}

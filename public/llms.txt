@@ -6,7 +6,7 @@
 
 - [Consulting](https://augusto-gonzalezbonorino.com/consulting): the three services, the method behind them, evidence for each, and how to start (a 20-minute call or a written description).
 - [Resume](https://augusto-gonzalezbonorino.com/academic): education, research and consulting roles, teaching, publications, grants and awards.
-- [Portfolio](https://augusto-gonzalezbonorino.com/build): software and research projects, each with the problem it addresses, live GitHub commit history and a human/AI collaboration label.
+- [Portfolio](https://augusto-gonzalezbonorino.com/portfolio): software and research projects, each with the problem it addresses, live GitHub commit history and a human/AI collaboration label.
 
 ## Consulting services
 

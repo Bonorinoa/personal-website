@@ -9,7 +9,7 @@ import { pathToFileURL } from "url";
 import { build, type Plugin } from "vite";
 
 /** Public pages to prerender. Keep this a short, fixed list (publish output is capped). */
-export const PRERENDER_ROUTES = ["/academic", "/build", "/consulting"];
+export const PRERENDER_ROUTES = ["/academic", "/portfolio", "/consulting", "/build"];
 
 interface Rendered {
   html: string;

@@ -11,12 +11,12 @@ type ModeToggleProps = {
  */
 export function ModeToggle({ activeOverride }: ModeToggleProps) {
   const { pathname } = useLocation();
-  const inferredActive: 'academic' | 'build' = pathname.startsWith('/build') ? 'build' : 'academic';
+  const inferredActive: 'academic' | 'build' = pathname.startsWith('/portfolio') ? 'build' : 'academic';
   const active = activeOverride === undefined ? inferredActive : activeOverride;
 
   const options: Array<{ key: 'academic' | 'build'; to: string; label: string; font: string }> = [
     { key: 'academic', to: '/academic', label: 'Resume', font: 'font-serif' },
-    { key: 'build', to: '/build', label: 'Portfolio', font: 'font-serif' },
+    { key: 'build', to: '/portfolio', label: 'Portfolio', font: 'font-serif' },
   ];
 
   return (

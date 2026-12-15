@@ -11,6 +11,7 @@ import Consulting from "./pages/Consulting";
 import Admin from "./pages/Admin";
 import NotFound from "./pages/NotFound";
 import CvRedirect from "./pages/CvRedirect";
+import BuildRedirect from "./pages/BuildRedirect";
 import { ScrollToTop } from "./components/shared/ScrollToTop";
 
 const queryClient = new QueryClient({
@@ -41,7 +42,8 @@ export const AppRoutes = () => (
     <Routes>
       <Route path="/" element={<Index />} />
       <Route path="/academic" element={<Academic />} />
-      <Route path="/build" element={<Build />} />
+      <Route path="/portfolio" element={<Build />} />
+      <Route path="/build" element={<BuildRedirect />} />
       <Route path="/consulting" element={<Consulting />} />
       <Route path="/admin" element={<Admin />} />
       <Route path="/cv.pdf" element={<CvRedirect />} />

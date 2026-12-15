@@ -92,13 +92,18 @@ export function DecisionForm({ topic, prefill }: DecisionFormProps) {
     const trimmedEmail = email.trim();
     let error: { message: string } | null = null;
     try {
-      ({ error } = await supabase.from('consulting_inquiries').insert({
-        decision: decision.trim(),
-        deadline: deadline.trim(),
-        cost: cost.trim(),
-        email: trimmedEmail || null,
-        topic,
-      }));
+      // The server saves the inquiry and emails the site owner about it.
+      const res = await supabase.functions.invoke('submit-inquiry', {
+        body: {
+          decision: decision.trim(),
+          deadline: deadline.trim(),
+          cost: cost.trim(),
+          email: trimmedEmail || null,
+          topic,
+        },
+      });
+      if (res.error) error = { message: res.error.message };
+      else if (!res.data?.ok) error = { message: 'Inquiry was not saved' };
     } catch (err) {
       error = { message: err instanceof Error ? err.message : String(err) };
     }

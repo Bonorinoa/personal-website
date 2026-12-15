@@ -41,10 +41,11 @@ async function callInbox<T>(body: Record<string, unknown>): Promise<T> {
   return data as T;
 }
 
-export function useInboxItems(status?: 'pending' | 'approved' | 'rejected') {
+/** `enabled` lets the admin page hold the read until an admin is signed in. */
+export function useInboxItems(status?: 'pending' | 'approved' | 'rejected', enabled = true) {
   return useQuery({
     queryKey: ['inbox-items', status],
-    enabled: BACKEND_READY,
+    enabled: BACKEND_READY && enabled,
     queryFn: async () => {
       // A failed read throws so the admin's error and Retry state can tell it from an empty inbox.
       const { items } = await callInbox<{ items: DbInboxItem[] }>({ action: 'list', ...(status ? { status } : {}) });

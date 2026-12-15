@@ -49,7 +49,7 @@ const Admin = () => {
   const { toast } = useToast();
 
   const { data: artifacts = [], isLoading: artifactsLoading } = useAllArtifacts();
-  const { data: pendingItems = [], refetch: refetchInbox } = useInboxItems('pending');
+  const { data: pendingItems = [], refetch: refetchInbox } = useInboxItems('pending', auth.status === 'authenticated');
 
   const config = getInboxConfig() as {
     sources?: {

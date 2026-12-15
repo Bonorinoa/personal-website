@@ -15,3 +15,4 @@
 - The Portfolio page lives at `/portfolio`; `/build` is `BuildRedirect` (client redirect + prerendered canonical/refresh stub) and must stay. Internal names (`Build.tsx`, mode `build`) are unchanged. Why: old links and indexed URLs keep working.
 - Admin inbox reads throw backend errors to React Query instead of returning an empty list. Why: failed reads must show the existing error and Retry state, not imply that no items exist.
 - The admin panel reads and writes `inbox_items` only through the `admin-inbox` function (admin email check, service role); the table stays deny-all. Why: direct client access is refused by design.
+- The Consulting form submits through the `submit-inquiry` function, which stores the row and then calls `notifyOwner`; the visitor's result depends only on the insert. Why: every inquiry must be stored even when the owner email is not sent.

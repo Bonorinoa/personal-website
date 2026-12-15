@@ -146,7 +146,7 @@ export function DecisionForm({ topic, prefill }: DecisionFormProps) {
   return (
     <form onSubmit={handleSubmit} className="relative max-w-xl" aria-busy={busy}>
       <p className="mt-3 font-serif italic text-[14px] text-[hsl(var(--muted-ink))]">
-        Twenty minutes. A deadline and what is at stake, not a pitch deck.
+        Thirty minutes. A deadline and what is at stake, not a pitch deck.
       </p>
       <p className="mt-2 font-mono text-[11px] uppercase tracking-[0.18em] text-[hsl(var(--muted-ink))]">
         About: <span className="text-[hsl(var(--oxblood))]">{pillarById(topic).tab}</span>

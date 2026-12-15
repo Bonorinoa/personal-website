@@ -19,7 +19,7 @@ export function Section({ title, children, collapsible = false, defaultOpen = tr
   if (collapsible) {
     return (
       <Collapsible defaultOpen={defaultOpen} className="mb-10 hairline-t pt-8">
-        <CollapsibleTrigger className="flex items-center justify-between gap-2 w-full text-left group">
+        <CollapsibleTrigger className="flex items-center justify-between gap-2 w-full text-left group min-h-[44px] -my-1.5">
           <div className="flex items-baseline gap-3">
             <span className="font-mono text-[11px] uppercase tracking-[0.18em] text-cobalt">§</span>
             {heading}
@@ -113,14 +113,14 @@ export function SectionItem({
       )}
 
       {links && links.length > 0 && (
-        <div className="mt-3 flex flex-wrap gap-4">
+        <div className="mt-1 sm:mt-3 flex flex-wrap gap-x-4">
           {links.map((link, i) => (
             <a
               key={i}
               href={link.url}
               target="_blank"
               rel="noopener noreferrer"
-              className="link-cobalt text-sm"
+              className="link-cobalt text-sm inline-flex items-center min-h-[44px] sm:min-h-0"
             >
               {link.label} ↗
             </a>

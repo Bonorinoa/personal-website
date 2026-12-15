@@ -36,13 +36,13 @@ const Index = () => {
         <title>Augusto González-Bonorino — Economist & Builder</title>
         <meta
           name="description"
-          content="Personal site of Augusto González-Bonorino — economist, builder, writer on language models. An editorial atelier in two volumes: Research and Build."
+          content="Augusto González-Bonorino is an economist and open-source builder: consulting on measurement audits, synthetic survey panels and private AI, with his résumé and portfolio."
         />
         <link rel="canonical" href="https://augusto-gonzalezbonorino.com/" />
         <meta property="og:title" content="Augusto González-Bonorino — Economist &amp; Builder" />
         <meta
           property="og:description"
-          content="Economist, builder, and writer on language models. An editorial atelier in two volumes: Resume and Portfolio."
+          content="Economist and open-source builder. Consulting on measurement audits, synthetic survey panels and private AI; résumé and portfolio."
         />
         <meta property="og:type" content="profile" />
         <meta property="og:url" content="https://augusto-gonzalezbonorino.com/" />

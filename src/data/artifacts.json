@@ -942,6 +942,9 @@
         "authored": "Posed the conjectures, set the methodology, and wrote the essay end to end — the argument and the analysis are mine.",
         "assisted": "Agent assistance was limited to tightening prose and writing supporting analysis code; the argument and the analysis are mine."
       },
+      "tags": [
+        "ai-assisted"
+      ],
       "category": "research",
       "section": "publications",
       "pubType": "essay"
@@ -963,7 +966,10 @@
       },
       "source_ids": {
         "github": "loro-starter"
-      }
+      },
+      "tags": [
+        "vibe-engineered"
+      ]
     },
     {
       "id": "project-silicus-ta-asfai",
@@ -975,11 +981,11 @@
       "year": 2026,
       "category": "software",
       "problem": "AI tutors that are too proactive create friction in learning, and existing tools rarely record who actually decided what.",
-      "summary": "Lesson-planning assistant for ASFAI built on four principles: private and open-source, grounded knowledge, provenance, and peer-reviewed learning theory. A gated state machine where the AI proposes and the teacher confirms, grounded in the Marble skill taxonomy with zero data retention.",
+      "summary": "Lesson-planning assistant for ASFAI built on four principles: private and open-source, grounded knowledge, provenance, and peer-reviewed learning theory. A gated state machine where the AI proposes and the teacher confirms, grounded in the Marble skill taxonomy with zero data retention on the paid model route; the hosted demo passes text through the host and a model provider.",
       "details": [
         "Silicus TA 3.0: teachers create a course, add sources, review proposed objectives, confirm a lesson plan, and explicitly publish a version. ASFAI Education is the records protocol, not the model or the LMS.",
         "Grounded in the open Marble skill taxonomy: 1,912 topics and ~4,000 prerequisite links, avoiding open-ended hallucination.",
-        "Gated state machine with a system-level provenance ledger recording who decided what at each gate, running on open models with zero data retention.",
+        "Gated state machine with a system-level provenance ledger recording who decided what at each gate, running on open models with zero data retention on the paid model route; the hosted demo passes text through the host and a model provider.",
         "Confirmed objectives guide lesson drafting. Published versions are immutable; subsequent edits become a new version with a recorded decision trail.",
         "The student helper answers from the teacher-published version and cites its items. Student access is currently a preview on the teacher’s own device, not cross-device course delivery.",
         "The hosted demo requires a passcode from Augusto. Course records stay in the teacher’s browser; clearing browser storage loses them unless exported.",

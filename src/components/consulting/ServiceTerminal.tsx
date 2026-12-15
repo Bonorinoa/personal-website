@@ -220,9 +220,17 @@ export function ServiceTerminal({ active, onSelect, onWrite }: ServiceTerminalPr
     tabRefs.current[next]?.focus();
   };
 
+  // Phones: the panel is long, so its last line leads back to the selector.
+  const backToTabs = () => {
+    document
+      .getElementById('service-tabs-label')
+      ?.scrollIntoView({ behavior: reducedMotion() ? 'auto' : 'smooth', block: 'start' });
+    tabRefs.current[index]?.focus({ preventScroll: true });
+  };
+
   return (
     <div className="font-mono">
-      <div id="service-tabs-label" className="text-[11px] uppercase tracking-[0.2em] text-[hsl(var(--muted-ink))]">
+      <div id="service-tabs-label" className="scroll-mt-20 text-[11px] uppercase tracking-[0.2em] text-[hsl(var(--muted-ink))]">
         Select a problem
       </div>
 
@@ -264,16 +272,9 @@ export function ServiceTerminal({ active, onSelect, onWrite }: ServiceTerminalPr
         Showing: {pillar.tab}
       </p>
 
-      <div className="mt-3 overflow-hidden rounded-[3px] border border-[hsl(var(--ink)/0.55)] bg-[hsl(var(--paper))] shadow-[0_18px_40px_-28px_hsl(var(--ink)/0.45)]">
+      <div className="mt-3 overflow-hidden rounded-[3px] border border-[hsl(var(--ink)/0.55)] bg-[hsl(var(--paper))]">
         <div className="flex items-center justify-between gap-4 border-b border-[hsl(var(--rule))] bg-[hsl(var(--paper-deep)/0.6)] px-4 py-2 text-[11px] text-[hsl(var(--muted-ink))]">
-          <div className="flex min-w-0 items-center gap-3">
-            <span aria-hidden="true" className="flex gap-1.5">
-              <i className="h-2 w-2 rounded-full border border-[hsl(var(--muted-ink)/0.6)]" />
-              <i className="h-2 w-2 rounded-full border border-[hsl(var(--muted-ink)/0.6)]" />
-              <i className="h-2 w-2 rounded-full border border-[hsl(var(--oxblood))] bg-[hsl(var(--oxblood))]" />
-            </span>
-            <span className="truncate">consulting — augusto@tucumán</span>
-          </div>
+          <span className="min-w-0 truncate">consulting — augusto@tucumán</span>
           <span className="hidden truncate sm:block">{pillar.status}</span>
         </div>
 
@@ -300,6 +301,14 @@ export function ServiceTerminal({ active, onSelect, onWrite }: ServiceTerminalPr
               <PillarOutput pillar={pillar} onWrite={() => onWrite()} />
             )}
           </div>
+
+          <button
+            type="button"
+            onClick={backToTabs}
+            className={`mt-8 inline-flex min-h-[44px] items-center text-[12px] sm:hidden ${linkClass}`}
+          >
+            ← change problem
+          </button>
         </div>
 
         {helpOpen && (

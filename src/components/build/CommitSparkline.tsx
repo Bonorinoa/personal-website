@@ -1,6 +1,7 @@
 import { useMemo, useState } from 'react';
 import { AlertCircle, RefreshCw } from 'lucide-react';
 import { useCommitActivity } from '@/hooks/useCommitActivity';
+import { relTime } from '@/lib/relTime';
 
 interface Props {
   owner: string;
@@ -14,19 +15,9 @@ function fmtWeek(unixSec: number) {
   return d.toLocaleDateString(undefined, { month: 'short', day: 'numeric', year: 'numeric' });
 }
 
-function relTime(unixSec: number) {
-  const days = Math.round((Date.now() / 1000 - unixSec) / 86400);
-  if (days < 7) return `${days}d ago`;
-  const w = Math.round(days / 7);
-  if (w < 8) return `${w}w ago`;
-  const m = Math.round(days / 30);
-  if (m < 12) return `${m}mo ago`;
-  return `${Math.round(days / 365)}y ago`;
-}
-
 // Compact sparkline of weekly commit counts with hover tooltip + live summary.
 export function CommitSparkline({ owner, repo, weeks = 52, className }: Props) {
-  const { status, weeks: data, error, attempts, retry } = useCommitActivity(owner, repo);
+  const { status, weeks: data, error, attempts, retry, lastCommit } = useCommitActivity(owner, repo);
   const [hover, setHover] = useState<number | null>(null);
 
   const slice = useMemo(() => data.slice(-weeks), [data, weeks]);
@@ -38,6 +29,8 @@ export function CommitSparkline({ owner, repo, weeks = 52, className }: Props) {
     null,
   );
   const lastActive = [...slice].reverse().find(w => w.total > 0);
+  // Same date as the card's last-commit line; the week bucket is only a fallback.
+  const lastAt = lastCommit?.date ?? (lastActive ? lastActive.w * 1000 : null);
 
   const hovered = hover != null ? slice[hover] : null;
   const isError = status === 'error';
@@ -111,7 +104,7 @@ export function CommitSparkline({ owner, repo, weeks = 52, className }: Props) {
             <span>
               {activeWeeks}/{slice.length} active wks
               {peak && peak.total > 0 && <> · peak {peak.total} ({fmtWeek(peak.w)})</>}
-              {lastActive && <> · last {relTime(lastActive.w)}</>}
+              {lastAt != null && <> · last {relTime(lastAt)}</>}
             </span>
           )}
         </div>

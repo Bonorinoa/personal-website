@@ -6,7 +6,7 @@ import { Navigation } from '@/components/shared/Navigation';
 import { Footer } from '@/components/shared/Footer';
 import { ServiceTerminal } from '@/components/consulting/ServiceTerminal';
 import { DecisionForm } from '@/components/consulting/DecisionForm';
-import { METHOD, METHOD_ESSAY_LINK, NOTES, PERWELL, WRITING, pillarById, type PillarId } from '@/data/consulting';
+import { METHOD, METHOD_ESSAY_LINK, NOTES, PERWELL, PILLARS, WRITING, pillarById, type PillarId } from '@/data/consulting';
 
 const kicker = 'font-mono text-[11px] uppercase tracking-[0.22em] text-[hsl(var(--oxblood))]';
 const inkLink =
@@ -18,6 +18,24 @@ const META_DESCRIPTION =
 const SOCIAL_DESCRIPTION =
   'Evidence you can safely act on: measurement audits, synthetic respondent panels, and AI you own.';
 const URL = 'https://augusto-gonzalezbonorino.com/consulting';
+
+// Tells search and AI engines what the three services are, from the same copy the page shows.
+const SERVICES_LD = JSON.stringify({
+  '@context': 'https://schema.org',
+  '@type': 'ItemList',
+  name: 'Consulting services by Augusto González-Bonorino',
+  itemListElement: PILLARS.filter((p) => p.id !== 'other').map((p, i) => ({
+    '@type': 'ListItem',
+    position: i + 1,
+    item: {
+      '@type': 'Service',
+      name: p.tab,
+      description: [p.problem, p.start].filter(Boolean).join(' '),
+      url: `${URL}?service=${p.id}`,
+      provider: { '@id': 'https://augusto-gonzalezbonorino.com/#person' },
+    },
+  })),
+});
 
 const Consulting = () => {
   useWorld('academic');
@@ -59,6 +77,7 @@ const Consulting = () => {
         <meta property="og:url" content={URL} />
         <meta name="twitter:title" content={TITLE} />
         <meta name="twitter:description" content={SOCIAL_DESCRIPTION} />
+        <script type="application/ld+json">{SERVICES_LD}</script>
       </Helmet>
 
       <div className="min-h-screen bg-background text-foreground">
@@ -74,7 +93,7 @@ const Consulting = () => {
               Evidence you can safely act on.
             </h1>
             <p className="mt-5 max-w-3xl font-serif text-lg italic leading-relaxed text-[hsl(var(--muted-ink))] sm:text-xl">
-              Three kinds of work, one habit: the criteria are <em>fixed before the result</em>.
+              Measurement audits, synthetic survey panels and private AI, with the criteria fixed before the result.
             </p>
             <p className="mt-6 flex flex-wrap gap-x-6 gap-y-1 font-mono text-[12px] tracking-wide">
               <a href="#method" className={`${inkLink} inline-flex min-h-[44px] items-center`}>
@@ -151,7 +170,7 @@ const Consulting = () => {
                     {item.href === '#' ? (
                       <span>{item.title}</span>
                     ) : (
-                      <a href={item.href} target="_blank" rel="noreferrer" className="hover:text-[hsl(var(--oxblood))] transition-colors">{item.title}</a>
+                      <a href={item.href} target="_blank" rel="noreferrer" className="inline-block py-[11px] -my-[11px] hover:text-[hsl(var(--oxblood))] transition-colors">{item.title}</a>
                     )}
                   </h3>
                   <p className="mt-2 lg:mt-0 text-[14px] leading-relaxed text-[hsl(var(--muted-ink))]">{item.blurb}</p>

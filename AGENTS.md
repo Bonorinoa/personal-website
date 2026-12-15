@@ -7,3 +7,7 @@
 - Terminal shortcut rules stay in the pure `src/lib/terminalKeys.ts` (tested); single-key shortcuts must pause in fields and stay switchable off. Why: WCAG 2.1.4.
 - `consulting-agent` keeps its own service summary in the function file; update it when `PILLARS` copy changes. Why: edge functions cannot import from `src/`.
 - Portfolio cards carry `problem` in `artifacts.json`; a card with no repository uses `badge` + `extraLinks`, and principle "See:" links target artifact ids (`PRINCIPLES`, tested). Why: anchors and card ids must agree.
+- `/cv.pdf` is a route (`CvRedirect`) that forwards to the résumé asset; never add a PDF under `public/`. Why: one résumé file, old links keep working.
+- Portfolio relative dates ("today / 2d ago") come only from `src/lib/relTime.ts` (tested). Why: the card and its sparkline must agree.
+- `consulting-agent` answers only requests whose Origin is this site or its previews (`isSiteOrigin`); add new domains there.
+- `public/llms.txt` summarises the three pages for AI search; update it when services or headline projects change.

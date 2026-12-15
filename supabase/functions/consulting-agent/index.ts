@@ -11,6 +11,30 @@ const Body = z.object({
   website: z.string().max(200).optional(),
 });
 
+// Only this site's own pages may call the agent.
+const PROJECT_ID = '6c13a4a9-ec39-4c66-84c6-6f8d0fd20106';
+const SITE_ORIGINS = new Set([
+  'https://augusto-gonzalezbonorino.com',
+  'https://www.augusto-gonzalezbonorino.com',
+  'https://augusto-gbonorino.lovable.app',
+]);
+
+export function isSiteOrigin(origin: string | null): boolean {
+  if (!origin) return false;
+  if (SITE_ORIGINS.has(origin)) return true;
+  try {
+    const { protocol, hostname } = new URL(origin);
+    // Lovable previews of this project.
+    return (
+      protocol === 'https:' &&
+      hostname.includes(PROJECT_ID) &&
+      (hostname.endsWith('.lovable.app') || hostname.endsWith('.lovableproject.com'))
+    );
+  } catch {
+    return false;
+  }
+}
+
 const FITS = ['measure', 'population', 'private-ai', 'none'] as const;
 
 const INSTRUCTIONS = `You are the intake agent on the consulting page of Augusto González-Bonorino, an economist.
@@ -38,6 +62,7 @@ const json = (body: unknown, status = 200) =>
 Deno.serve(async (req) => {
   if (req.method === 'OPTIONS') return new Response('ok', { headers: corsHeaders });
   if (req.method !== 'POST') return json({ error: 'Method not allowed' }, 405);
+  if (!isSiteOrigin(req.headers.get('origin'))) return json({ error: 'Forbidden' }, 403);
 
   const parsed = Body.safeParse(await req.json().catch(() => null));
   if (!parsed.success) return json({ error: 'Invalid request', fields: parsed.error.flatten().fieldErrors }, 400);

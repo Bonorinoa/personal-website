@@ -7,6 +7,7 @@ import { parseGithubRepo } from '@/lib/github';
 import { useCommitActivity } from '@/hooks/useCommitActivity';
 import { AgentShareBar } from './AgentShare';
 import { cn } from '@/lib/utils';
+import { relTime } from '@/lib/relTime';
 
 interface ProjectCardProps {
   artifact: Artifact;
@@ -15,18 +16,6 @@ interface ProjectCardProps {
   onPushedAt?: (id: string, iso: string) => void;
 }
 
-
-function relTime(iso: string) {
-  if (!iso) return '';
-  const days = Math.round((Date.now() - new Date(iso).getTime()) / 86400000);
-  if (days < 1) return 'today';
-  if (days < 7) return `${days}d ago`;
-  const w = Math.round(days / 7);
-  if (w < 8) return `${w}w ago`;
-  const m = Math.round(days / 30);
-  if (m < 12) return `${m}mo ago`;
-  return `${Math.round(days / 365)}y ago`;
-}
 
 function formatYm(iso?: string) {
   if (!iso) return '';
@@ -51,7 +40,8 @@ function RepoSignals({ owner, repo, fallbackLang, stars, onData }: {
   const langs = languages && languages.length > 0
     ? languages.slice(0, 2).map(l => l.name)
     : (fallbackLang ? [fallbackLang] : []);
-  const starsShown = repoMeta?.stars ?? stars;
+  // A count of 0 says nothing, so it is not shown.
+  const starsShown = (repoMeta?.stars ?? stars) || undefined;
 
   // Push derived data to the parent so header date / demo link stay verifiable.
   useEffect(() => {
@@ -163,10 +153,10 @@ export function ProjectCard({ artifact, onOpen, onPushedAt }: ProjectCardProps) 
           <RepoSignals owner={gh.owner} repo={gh.repo} fallbackLang={lang} stars={stars} onData={setSignals} />
         </div>
       ) : (
-        (lang || stars !== undefined) && (
+        (lang || !!stars) && (
           <div className="font-mono text-[11px] text-muted-foreground mb-3 flex items-center gap-3">
             {lang && <span>{lang}</span>}
-            {stars !== undefined && (
+            {!!stars && (
               <span className="inline-flex items-center gap-1">
                 <Star className="w-3 h-3" /> {stars}
               </span>
@@ -209,6 +199,8 @@ export function ProjectCard({ artifact, onOpen, onPushedAt }: ProjectCardProps) 
         </div>
       )}
 
+      {/* Pinned to the card bottom so sparklines line up across a row */}
+      <div className="mt-auto">
       {/* Commit sparkline (real signal) */}
       {gh && (
         <div className="mb-4" onClick={(e) => e.stopPropagation()}>
@@ -217,7 +209,7 @@ export function ProjectCard({ artifact, onOpen, onPushedAt }: ProjectCardProps) 
       )}
 
       {/* Footer row: links */}
-      <div className="mt-auto pt-4 hairline-t flex flex-wrap items-center gap-x-4">
+      <div className="pt-4 hairline-t flex flex-wrap items-center gap-x-4">
         {artifact.links?.repo && (
           <a
             href={artifact.links.repo}
@@ -267,6 +259,7 @@ export function ProjectCard({ artifact, onOpen, onPushedAt }: ProjectCardProps) 
             <FileText className="w-3.5 h-3.5" /> {l.label}
           </a>
         ))}
+      </div>
       </div>
     </article>
   );

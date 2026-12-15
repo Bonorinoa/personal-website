@@ -1,0 +1,31 @@
+# Augusto González-Bonorino
+
+> Economist and open-source builder. Works on measurement, experimental economics and language models in social science research (EconLLM Lab, Arizona State University). Consults on measurement audits, synthetic survey panels and private AI, with the criteria fixed before the result. Based in Tucumán, Argentina (UTC−3).
+
+## Pages
+
+- [Consulting](https://augusto-gonzalezbonorino.com/consulting): the three services, the method behind them, evidence for each, and how to start (a 20-minute call or a written description).
+- [Resume](https://augusto-gonzalezbonorino.com/academic): education, research and consulting roles, teaching, publications, grants and awards.
+- [Portfolio](https://augusto-gonzalezbonorino.com/build): software and research projects, each with the problem it addresses, live GitHub commit history and a human/AI collaboration label.
+
+## Consulting services
+
+- [Audit a measure](https://augusto-gonzalezbonorino.com/consulting?service=measure): review a score, index, survey measure or test result before a decision rests on it. Method: construct validity as partial identification. Evidence: cvprofiles, an open-source package.
+- [Simulate a population](https://augusto-gonzalezbonorino.com/consulting?service=population): synthetic respondent panels (social and economic digital twins of people, not engineering twins) anchored to real survey data, with the checks fixed in advance. Evidence: research on Synthetic Cultural Agents.
+- [Run AI you own](https://augusto-gonzalezbonorino.com/consulting?service=private-ai): private AI for households and small businesses on a private network with open-weight models and a stated monthly cost. Evidence: loro-starter (open blueprint) and Silicus TA (teacher-confirmed lesson planning).
+- Organizations that need well-being or engagement measured and acted on work with [Perwell Group](https://perwellgroup.com/), which he co-founded.
+
+## Selected work
+
+- [cvprofiles](https://github.com/Bonorinoa/cvprofiles): open-source package for construct-validity profiles; [live demo](https://cvprofiles-demo.streamlit.app/).
+- [loro-starter](https://github.com/Bonorinoa/loro-starter): open blueprint for a private household AI assistant.
+- [Silicus TA — ASFAI](https://github.com/Bonorinoa/SilicusTA--ASFAI): lesson-planning assistant where the AI proposes and the teacher confirms.
+- [LeanEcon v4](https://github.com/Bonorinoa/LeanEcon_v4)
+- [Synthetic Cultural Agents from Aggregate Anchors](https://github.com/EconLLM-Lab/SCA2_PofW): working paper and code, EconLLM Lab.
+- [Construct-Identified Inference](https://augustogbonorino.substack.com/p/construct-identified-inference): essay on measurement, specification and sampling as three separate uncertainties.
+
+## Profiles
+
+- GitHub: https://github.com/Bonorinoa and https://github.com/EconLLM-Lab
+- Google Scholar: https://scholar.google.com/citations?user=xdO0FqwAAAAJ&hl=en
+- LinkedIn: https://www.linkedin.com/in/augustogbono/

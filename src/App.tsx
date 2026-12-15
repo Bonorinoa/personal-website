@@ -1,3 +1,4 @@
+import type { ReactNode } from "react";
 import { Toaster } from "@/components/ui/toaster";
 import { Toaster as Sonner } from "@/components/ui/sonner";
 import { TooltipProvider } from "@/components/ui/tooltip";
@@ -22,25 +23,39 @@ const queryClient = new QueryClient({
   },
 });
 
-const App = () => (
+/** Providers shared by the browser app and the build-time prerender. */
+export const AppProviders = ({ children }: { children: ReactNode }) => (
   <QueryClientProvider client={queryClient}>
     <TooltipProvider>
       <Toaster />
       <Sonner />
-      <BrowserRouter>
-        <ScrollToTop />
-        <Routes>
-          <Route path="/" element={<Index />} />
-          <Route path="/academic" element={<Academic />} />
-          <Route path="/build" element={<Build />} />
-          <Route path="/consulting" element={<Consulting />} />
-          <Route path="/admin" element={<Admin />} />
-          <Route path="/cv.pdf" element={<CvRedirect />} />
-          <Route path="*" element={<NotFound />} />
-        </Routes>
-      </BrowserRouter>
+      {children}
     </TooltipProvider>
   </QueryClientProvider>
+);
+
+/** Route table; rendered inside BrowserRouter here and StaticRouter in src/entry-server.tsx. */
+export const AppRoutes = () => (
+  <>
+    <ScrollToTop />
+    <Routes>
+      <Route path="/" element={<Index />} />
+      <Route path="/academic" element={<Academic />} />
+      <Route path="/build" element={<Build />} />
+      <Route path="/consulting" element={<Consulting />} />
+      <Route path="/admin" element={<Admin />} />
+      <Route path="/cv.pdf" element={<CvRedirect />} />
+      <Route path="*" element={<NotFound />} />
+    </Routes>
+  </>
+);
+
+const App = () => (
+  <AppProviders>
+    <BrowserRouter>
+      <AppRoutes />
+    </BrowserRouter>
+  </AppProviders>
 );
 
 export default App;

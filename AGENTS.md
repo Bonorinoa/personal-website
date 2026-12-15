@@ -11,3 +11,4 @@
 - Portfolio relative dates ("today / 2d ago") come only from `src/lib/relTime.ts` (tested). Why: the card and its sparkline must agree.
 - `consulting-agent` answers only requests whose Origin is this site or its previews (`isSiteOrigin`); add new domains there.
 - `public/llms.txt` summarises the three pages for AI search; update it when services or headline projects change.
+- Public pages are prerendered at build by `scripts/prerender-plugin.ts` (via `src/entry-server.tsx`); add a new public route to `PRERENDER_ROUTES` and keep page render code free of `window`/`document` outside effects. Why: crawlers read each page's own head and text without scripts.

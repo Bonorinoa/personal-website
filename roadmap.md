@@ -1,2 +1,3 @@
 # Current tasks
-All requested updates are complete: the résumé download matches Resume_2027-2.pdf, existing résumé and software descriptions reflect the supplied CV, and the ASFAI Silicus project replaces Silicus TA 2.0 with repository and hosted-demo links. Desktop and 390px page checks passed, including the detail modal and exact PDF bytes. The hosted demo responds; its passcode-protected workflow was not exercised.
+- Resume, Portfolio and Consulting now ship as ready-made pages with their own title, text and links (done, checked on a local production build).
+- Open: after publishing, confirm the live site serves the ready-made pages at /academic, /build and /consulting, then request indexing for each in Search Console (manual step for Augusto).

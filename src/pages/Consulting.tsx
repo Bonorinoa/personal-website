@@ -161,7 +161,7 @@ const Consulting = () => {
           </section>
 
           <p className="mt-14 font-serif text-[15px] text-[hsl(var(--muted-ink))]">
-            Augusto González-Bonorino is an economist (ASU) and the author of cvprofiles and loro-starter.{' '}
+            Augusto González-Bonorino is an out-of-equilibrium economist and open-source builder{' '}
             <Link
               to="/academic"
               className={inkLink}

@@ -381,17 +381,19 @@ function ApproveAllGithubButton({ pendingCount, onDone }: { pendingCount: number
   const handle = async () => {
     setLoading(true);
     try {
-      const { data: pending, error } = await supabase
-        .from('inbox_items').select('id, suggested_artifact')
-        .eq('source', 'github').eq('status', 'pending');
+      // The inbox table denies direct access; go through the admin-only function.
+      const { data, error } = await supabase.functions.invoke('admin-inbox', {
+        body: { action: 'list', status: 'pending' },
+      });
       if (error) throw error;
+      const pending = ((data?.items ?? []) as { id: string; source: string; suggested_artifact: Record<string, unknown> | null }[])
+        .filter((item) => item.source === 'github');
       let approved = 0;
-      for (const item of pending || []) {
-        const { error: rpcErr } = await supabase.rpc('approve_inbox_item', {
-          p_inbox_id: item.id as string,
-          p_artifact_data: item.suggested_artifact as any,
+      for (const item of pending) {
+        const { error: approveErr } = await supabase.functions.invoke('admin-inbox', {
+          body: { action: 'approve', id: item.id, artifactData: item.suggested_artifact ?? {} },
         });
-        if (!rpcErr) approved++;
+        if (!approveErr) approved++;
       }
       onDone(approved);
     } catch (e) {

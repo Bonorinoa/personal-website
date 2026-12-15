@@ -14,3 +14,4 @@
 - Public pages are prerendered at build by `scripts/prerender-plugin.ts` (via `src/entry-server.tsx`); add a new public route to `PRERENDER_ROUTES` and keep page render code free of `window`/`document` outside effects. Why: crawlers read each page's own head and text without scripts.
 - The Portfolio page lives at `/portfolio`; `/build` is `BuildRedirect` (client redirect + prerendered canonical/refresh stub) and must stay. Internal names (`Build.tsx`, mode `build`) are unchanged. Why: old links and indexed URLs keep working.
 - Admin inbox reads throw backend errors to React Query instead of returning an empty list. Why: failed reads must show the existing error and Retry state, not imply that no items exist.
+- The admin panel reads and writes `inbox_items` only through the `admin-inbox` function (admin email check, service role); the table stays deny-all. Why: direct client access is refused by design.

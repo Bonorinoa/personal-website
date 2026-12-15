@@ -32,22 +32,23 @@ function toInboxItem(row: DbInboxItem): InboxItem {
   };
 }
 
+// The inbox table denies direct access; every read and write goes through the
+// admin-only `admin-inbox` function, which checks the signed-in user first.
+async function callInbox<T>(body: Record<string, unknown>): Promise<T> {
+  const { data, error } = await supabase.functions.invoke('admin-inbox', { body });
+  if (error) throw error;
+  if (data?.error) throw new Error(typeof data.error === 'string' ? data.error : 'Inbox request failed');
+  return data as T;
+}
+
 export function useInboxItems(status?: 'pending' | 'approved' | 'rejected') {
   return useQuery({
     queryKey: ['inbox-items', status],
     enabled: BACKEND_READY,
     queryFn: async () => {
-      let query = supabase
-        .from('inbox_items')
-        .select('*')
-        .order('discovered_at', { ascending: false });
-
-      if (status) query = query.eq('status', status);
-
-      const { data, error } = await query;
-      // Let the admin's error and Retry state distinguish a failed read from an empty inbox.
-      if (error) throw error;
-      return (data as DbInboxItem[]).map(toInboxItem);
+      // A failed read throws so the admin's error and Retry state can tell it from an empty inbox.
+      const { items } = await callInbox<{ items: DbInboxItem[] }>({ action: 'list', ...(status ? { status } : {}) });
+      return items.map(toInboxItem);
     },
   });
 }
@@ -56,12 +57,8 @@ export function useApproveInboxItem() {
   const queryClient = useQueryClient();
   return useMutation({
     mutationFn: async ({ itemId, artifactData }: { itemId: string; artifactData: Record<string, unknown> }) => {
-      const { data, error } = await supabase.rpc('approve_inbox_item', {
-        p_inbox_id: itemId,
-        p_artifact_data: artifactData as unknown as Record<string, never>,
-      });
-      if (error) throw error;
-      return data;
+      const { artifactId } = await callInbox<{ artifactId: string }>({ action: 'approve', id: itemId, artifactData });
+      return artifactId;
     },
     onSuccess: () => {
       queryClient.invalidateQueries({ queryKey: ['inbox-items'] });
@@ -74,11 +71,7 @@ export function useRejectInboxItem() {
   const queryClient = useQueryClient();
   return useMutation({
     mutationFn: async (itemId: string) => {
-      const { error } = await supabase
-        .from('inbox_items')
-        .update({ status: 'rejected', reviewed_at: new Date().toISOString() })
-        .eq('id', itemId);
-      if (error) throw error;
+      await callInbox({ action: 'reject', id: itemId });
     },
     onSuccess: () => queryClient.invalidateQueries({ queryKey: ['inbox-items'] }),
   });
@@ -94,11 +87,7 @@ export function useUpdateInboxItem() {
       itemId: string;
       updates: { suggested_artifact?: Record<string, unknown>; notes?: string };
     }) => {
-      const { error } = await supabase
-        .from('inbox_items')
-        .update(updates as { suggested_artifact?: Record<string, never>; notes?: string })
-        .eq('id', itemId);
-      if (error) throw error;
+      await callInbox({ action: 'update', id: itemId, updates });
     },
     onSuccess: () => queryClient.invalidateQueries({ queryKey: ['inbox-items'] }),
   });

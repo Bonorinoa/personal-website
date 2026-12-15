@@ -4,14 +4,12 @@ import { QueryClient, QueryClientProvider } from '@tanstack/react-query';
 import type { ReactNode } from 'react';
 import { mockDbRows, mockDbRow } from '@/test/fixtures/inbox-items';
 
-// Mock Supabase client
-const mockFrom = vi.fn();
-const mockRpc = vi.fn();
+// Mock Supabase client: the hooks only talk to the admin-only `admin-inbox` function.
+const mockInvoke = vi.fn();
 
 vi.mock('@/integrations/supabase/client', () => ({
   supabase: {
-    from: (...args: unknown[]) => mockFrom(...args),
-    rpc: (...args: unknown[]) => mockRpc(...args),
+    functions: { invoke: (...args: unknown[]) => mockInvoke(...args) },
   },
 }));
 
@@ -41,58 +39,36 @@ describe('useInboxItems', () => {
   });
 
   describe('fetching', () => {
-    it('fetches all items when no status filter provided', async () => {
-      const mockQuery = {
-        select: vi.fn().mockReturnThis(),
-        order: vi.fn().mockResolvedValue({ data: mockDbRows, error: null }),
-      };
-      mockFrom.mockReturnValue(mockQuery);
+    it('fetches all items through the admin function when no status filter provided', async () => {
+      mockInvoke.mockResolvedValue({ data: { items: mockDbRows }, error: null });
 
-      const { result } = renderHook(() => useInboxItems(), {
-        wrapper: createWrapper(),
-      });
+      const { result } = renderHook(() => useInboxItems(), { wrapper: createWrapper() });
 
       await waitFor(() => expect(result.current.isSuccess).toBe(true));
 
-      expect(mockFrom).toHaveBeenCalledWith('inbox_items');
-      expect(mockQuery.select).toHaveBeenCalledWith('*');
-      expect(mockQuery.order).toHaveBeenCalledWith('discovered_at', { ascending: false });
+      expect(mockInvoke).toHaveBeenCalledWith('admin-inbox', { body: { action: 'list' } });
       expect(result.current.data).toHaveLength(2);
     });
 
     it('filters by status when provided', async () => {
-      const mockQuery = {
-        select: vi.fn().mockReturnThis(),
-        order: vi.fn().mockReturnThis(),
-        eq: vi.fn().mockResolvedValue({ data: [mockDbRow], error: null }),
-      };
-      mockFrom.mockReturnValue(mockQuery);
+      mockInvoke.mockResolvedValue({ data: { items: [mockDbRow] }, error: null });
 
-      const { result } = renderHook(() => useInboxItems('pending'), {
-        wrapper: createWrapper(),
-      });
+      const { result } = renderHook(() => useInboxItems('pending'), { wrapper: createWrapper() });
 
       await waitFor(() => expect(result.current.isSuccess).toBe(true));
 
-      expect(mockQuery.eq).toHaveBeenCalledWith('status', 'pending');
+      expect(mockInvoke).toHaveBeenCalledWith('admin-inbox', { body: { action: 'list', status: 'pending' } });
       expect(result.current.data).toHaveLength(1);
     });
 
     it('transforms DB rows to InboxItem interface', async () => {
-      const mockQuery = {
-        select: vi.fn().mockReturnThis(),
-        order: vi.fn().mockResolvedValue({ data: [mockDbRow], error: null }),
-      };
-      mockFrom.mockReturnValue(mockQuery);
+      mockInvoke.mockResolvedValue({ data: { items: [mockDbRow] }, error: null });
 
-      const { result } = renderHook(() => useInboxItems(), {
-        wrapper: createWrapper(),
-      });
+      const { result } = renderHook(() => useInboxItems(), { wrapper: createWrapper() });
 
       await waitFor(() => expect(result.current.isSuccess).toBe(true));
 
-      const item = result.current.data?.[0];
-      expect(item).toMatchObject({
+      expect(result.current.data?.[0]).toMatchObject({
         id: mockDbRow.id,
         source: mockDbRow.source,
         status: mockDbRow.status,
@@ -103,137 +79,92 @@ describe('useInboxItems', () => {
     });
 
     it('handles empty result gracefully', async () => {
-      const mockQuery = {
-        select: vi.fn().mockReturnThis(),
-        order: vi.fn().mockResolvedValue({ data: [], error: null }),
-      };
-      mockFrom.mockReturnValue(mockQuery);
+      mockInvoke.mockResolvedValue({ data: { items: [] }, error: null });
 
-      const { result } = renderHook(() => useInboxItems(), {
-        wrapper: createWrapper(),
-      });
+      const { result } = renderHook(() => useInboxItems(), { wrapper: createWrapper() });
 
       await waitFor(() => expect(result.current.isSuccess).toBe(true));
       expect(result.current.data).toEqual([]);
     });
 
-    it('handles DB error', async () => {
-      const mockQuery = {
-        select: vi.fn().mockReturnThis(),
-        order: vi.fn().mockResolvedValue({ data: null, error: new Error('DB connection failed') }),
-      };
-      mockFrom.mockReturnValue(mockQuery);
+    it('reports a failed read as an error, not an empty inbox', async () => {
+      mockInvoke.mockResolvedValue({ data: null, error: new Error('Not authorized') });
 
-      const { result } = renderHook(() => useInboxItems(), {
-        wrapper: createWrapper(),
-      });
+      const { result } = renderHook(() => useInboxItems(), { wrapper: createWrapper() });
 
       await waitFor(() => expect(result.current.isError).toBe(true));
-      expect(result.current.error?.message).toBe('DB connection failed');
+      expect(result.current.error?.message).toBe('Not authorized');
       expect(result.current.data).toBeUndefined();
     });
   });
 
   describe('useApproveInboxItem', () => {
-    it('calls RPC with correct parameters', async () => {
-      mockRpc.mockResolvedValue({ data: 'new-artifact-id', error: null });
+    it('sends the item and artifact data to the admin function', async () => {
+      mockInvoke.mockResolvedValue({ data: { artifactId: 'new-artifact-id' }, error: null });
 
-      const { result } = renderHook(() => useApproveInboxItem(), {
-        wrapper: createWrapper(),
-      });
+      const { result } = renderHook(() => useApproveInboxItem(), { wrapper: createWrapper() });
 
-      await result.current.mutateAsync({
+      const id = await result.current.mutateAsync({
         itemId: 'test-inbox-1',
         artifactData: { title: 'Test', type: 'paper' },
       });
 
-      expect(mockRpc).toHaveBeenCalledWith('approve_inbox_item', {
-        p_inbox_id: 'test-inbox-1',
-        p_artifact_data: { title: 'Test', type: 'paper' },
+      expect(id).toBe('new-artifact-id');
+      expect(mockInvoke).toHaveBeenCalledWith('admin-inbox', {
+        body: { action: 'approve', id: 'test-inbox-1', artifactData: { title: 'Test', type: 'paper' } },
       });
     });
 
-    it('throws on RPC error', async () => {
-      mockRpc.mockResolvedValue({ data: null, error: new Error('RPC failed') });
+    it('throws when the approval fails', async () => {
+      mockInvoke.mockResolvedValue({ data: null, error: new Error('RPC failed') });
 
-      const { result } = renderHook(() => useApproveInboxItem(), {
-        wrapper: createWrapper(),
-      });
+      const { result } = renderHook(() => useApproveInboxItem(), { wrapper: createWrapper() });
 
       await expect(
-        result.current.mutateAsync({
-          itemId: 'test-inbox-1',
-          artifactData: { title: 'Test' },
-        })
-      ).rejects.toThrow();
+        result.current.mutateAsync({ itemId: 'test-inbox-1', artifactData: { title: 'Test' } })
+      ).rejects.toThrow('RPC failed');
     });
   });
 
   describe('useRejectInboxItem', () => {
-    it('updates status to rejected', async () => {
-      const mockUpdate = {
-        update: vi.fn().mockReturnThis(),
-        eq: vi.fn().mockResolvedValue({ error: null }),
-      };
-      mockFrom.mockReturnValue(mockUpdate);
+    it('asks the admin function to reject the item', async () => {
+      mockInvoke.mockResolvedValue({ data: { ok: true }, error: null });
 
-      const { result } = renderHook(() => useRejectInboxItem(), {
-        wrapper: createWrapper(),
-      });
+      const { result } = renderHook(() => useRejectInboxItem(), { wrapper: createWrapper() });
 
       await result.current.mutateAsync('test-inbox-1');
 
-      expect(mockFrom).toHaveBeenCalledWith('inbox_items');
-      expect(mockUpdate.update).toHaveBeenCalledWith(
-        expect.objectContaining({
-          status: 'rejected',
-          reviewed_at: expect.any(String),
-        })
-      );
-      expect(mockUpdate.eq).toHaveBeenCalledWith('id', 'test-inbox-1');
+      expect(mockInvoke).toHaveBeenCalledWith('admin-inbox', {
+        body: { action: 'reject', id: 'test-inbox-1' },
+      });
     });
   });
 
   describe('useUpdateInboxItem', () => {
     it('updates suggested_artifact', async () => {
-      const mockUpdate = {
-        update: vi.fn().mockReturnThis(),
-        eq: vi.fn().mockResolvedValue({ error: null }),
-      };
-      mockFrom.mockReturnValue(mockUpdate);
+      mockInvoke.mockResolvedValue({ data: { ok: true }, error: null });
 
-      const { result } = renderHook(() => useUpdateInboxItem(), {
-        wrapper: createWrapper(),
-      });
+      const { result } = renderHook(() => useUpdateInboxItem(), { wrapper: createWrapper() });
 
       await result.current.mutateAsync({
         itemId: 'test-inbox-1',
         updates: { suggested_artifact: { title: 'Updated Title' } },
       });
 
-      expect(mockUpdate.update).toHaveBeenCalledWith({
-        suggested_artifact: { title: 'Updated Title' },
+      expect(mockInvoke).toHaveBeenCalledWith('admin-inbox', {
+        body: { action: 'update', id: 'test-inbox-1', updates: { suggested_artifact: { title: 'Updated Title' } } },
       });
     });
 
     it('updates notes field', async () => {
-      const mockUpdate = {
-        update: vi.fn().mockReturnThis(),
-        eq: vi.fn().mockResolvedValue({ error: null }),
-      };
-      mockFrom.mockReturnValue(mockUpdate);
+      mockInvoke.mockResolvedValue({ data: { ok: true }, error: null });
 
-      const { result } = renderHook(() => useUpdateInboxItem(), {
-        wrapper: createWrapper(),
-      });
+      const { result } = renderHook(() => useUpdateInboxItem(), { wrapper: createWrapper() });
 
-      await result.current.mutateAsync({
-        itemId: 'test-inbox-1',
-        updates: { notes: 'Review notes here' },
-      });
+      await result.current.mutateAsync({ itemId: 'test-inbox-1', updates: { notes: 'Review notes here' } });
 
-      expect(mockUpdate.update).toHaveBeenCalledWith({
-        notes: 'Review notes here',
+      expect(mockInvoke).toHaveBeenCalledWith('admin-inbox', {
+        body: { action: 'update', id: 'test-inbox-1', updates: { notes: 'Review notes here' } },
       });
     });
   });

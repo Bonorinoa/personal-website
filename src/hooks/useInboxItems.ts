@@ -45,11 +45,8 @@ export function useInboxItems(status?: 'pending' | 'approved' | 'rejected') {
       if (status) query = query.eq('status', status);
 
       const { data, error } = await query;
-      if (error) {
-        // Backend likely paused / unreachable — degrade quietly to empty list.
-        console.warn('[inbox] backend unreachable, returning empty list:', error.message);
-        return [] as InboxItem[];
-      }
+      // Let the admin's error and Retry state distinguish a failed read from an empty inbox.
+      if (error) throw error;
       return (data as DbInboxItem[]).map(toInboxItem);
     },
   });

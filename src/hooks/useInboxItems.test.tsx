@@ -129,7 +129,8 @@ describe('useInboxItems', () => {
       });
 
       await waitFor(() => expect(result.current.isError).toBe(true));
-      expect(result.current.error).toBeDefined();
+      expect(result.current.error?.message).toBe('DB connection failed');
+      expect(result.current.data).toBeUndefined();
     });
   });
 

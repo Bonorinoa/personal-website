@@ -1,24 +1,61 @@
+import type { MouseEvent } from 'react';
 import { motion, useReducedMotion } from 'framer-motion';
 
 const EASE = [0.16, 1, 0.3, 1] as const;
 
-const PRINCIPLES = [
+/** Evidence for each principle: ids of Portfolio cards on the same page. */
+export const PRINCIPLES = [
   {
     label: 'Design the system first',
     body: 'The design doc with failure modes and metrics of success is a v0 deliverable shipped in the first commit.',
+    see: [
+      { label: 'LeanEcon v4', id: 'project-leanecon-v4' },
+      { label: 'Silicus TA', id: 'project-silicus-ta-asfai' },
+    ],
   },
   {
     label: 'Observability is a first-class citizen',
     body: 'Agentic systems are easier to inspect when modeled as State Machines.\u00a0States, transitions, and frozen runs make a system observable.',
+    see: [
+      { label: 'Loro', id: 'project-loro' },
+      { label: 'Silicus TA', id: 'project-silicus-ta-asfai' },
+    ],
   },
   {
     label: 'Open-source by default',
     body: 'I default to open-source and local models, so the work stays auditable and reusable by educators and researchers.',
+    see: [
+      { label: 'cvprofiles', id: 'project-cvprofiles' },
+      { label: 'Kevin', id: 'project-kevin' },
+    ],
   },
 ];
 
-export const BuildPhilosophy = () => {
+interface BuildPhilosophyProps {
+  /** Called before jumping to a card, so the page can show every card first. */
+  onJump?: () => void;
+}
+
+export const BuildPhilosophy = ({ onJump }: BuildPhilosophyProps) => {
   const reduce = useReducedMotion();
+
+  const jumpTo = (e: MouseEvent<HTMLAnchorElement>, id: string) => {
+    e.preventDefault();
+    onJump?.();
+    // Wait a frame so a cleared filter has put the card back on the page.
+    requestAnimationFrame(() =>
+      requestAnimationFrame(() => {
+        const el = document.getElementById(id);
+        if (!el) return;
+        el.scrollIntoView({ behavior: reduce ? 'auto' : 'smooth', block: 'center' });
+        el.querySelector<HTMLElement>('article')?.focus({ preventScroll: true });
+        el.classList.remove('card-highlight');
+        void el.offsetWidth; // restart the highlight when the same card is picked twice
+        el.classList.add('card-highlight');
+        window.setTimeout(() => el.classList.remove('card-highlight'), 2000);
+      }),
+    );
+  };
 
   return (
     <motion.section
@@ -82,6 +119,21 @@ export const BuildPhilosophy = () => {
                     </div>
                     <p className="text-sm text-muted-foreground leading-relaxed">
                       {p.body}
+                    </p>
+                    <p className="mt-1.5 font-mono text-[11px] text-muted-foreground">
+                      See:{' '}
+                      {p.see.map((s, j) => (
+                        <span key={s.id}>
+                          {j > 0 && ', '}
+                          <a
+                            href={`#${s.id}`}
+                            onClick={(e) => jumpTo(e, s.id)}
+                            className="link-cobalt inline-block py-1"
+                          >
+                            {s.label}
+                          </a>
+                        </span>
+                      ))}
                     </p>
                   </div>
                 </div>

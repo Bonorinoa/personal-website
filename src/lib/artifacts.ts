@@ -14,12 +14,12 @@ export function getAcademicArtifacts(): Artifact[] {
   );
 }
 
-// Get artifacts for Build mode (only those with demos/repos or collaboration info)
+// Get artifacts for Build mode (only those with demos/repos, collaboration info, or an evidence badge)
 export function getBuildArtifacts(): Artifact[] {
   return getArtifacts().filter(
     (a) => 
       (a.mode_visibility === 'build' || a.mode_visibility === 'both') &&
-      (a.links?.demo || a.links?.repo || a.collaboration_breakdown || a.tags?.length)
+      (a.links?.demo || a.links?.repo || a.collaboration_breakdown || a.tags?.length || a.badge)
   );
 }
 

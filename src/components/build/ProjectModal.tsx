@@ -56,7 +56,7 @@ export function ProjectModal({ artifact, open, onOpenChange }: ProjectModalProps
         <div className="flex flex-wrap gap-4 text-sm text-muted-foreground">
           <div className="flex items-center gap-1">
             <Calendar className="w-4 h-4" />
-            {artifact.date}{artifact.endDate && ` – ${artifact.endDate}`}
+            {artifact.displayDate ?? <>{artifact.date}{artifact.endDate && ` – ${artifact.endDate}`}</>}
           </div>
           {artifact.organization && (
             <div className="flex items-center gap-1">
@@ -90,6 +90,14 @@ export function ProjectModal({ artifact, open, onOpenChange }: ProjectModalProps
         {artifact.demoInfo && (
           <div className="rounded-lg overflow-hidden border">
             <DemoEmbed demoInfo={artifact.demoInfo} title={artifact.title} />
+          </div>
+        )}
+
+        {/* Problem */}
+        {artifact.problem && (
+          <div>
+            <h3 className="font-semibold mb-2">Problem</h3>
+            <p className="text-muted-foreground leading-relaxed">{artifact.problem}</p>
           </div>
         )}
 
@@ -164,6 +172,29 @@ export function ProjectModal({ artifact, open, onOpenChange }: ProjectModalProps
         )}
 
 
+
+        {/* Evidence links for work with no repository */}
+        {artifact.extraLinks && artifact.extraLinks.length > 0 && (
+          <div className="flex flex-wrap gap-3 pt-4 border-t">
+            {artifact.badge && (
+              <span className="inline-flex items-center font-mono text-[10px] uppercase tracking-[0.14em] px-2 border border-cobalt/40 text-cobalt">
+                {artifact.badge}
+              </span>
+            )}
+            {artifact.extraLinks.map((l) => (
+              <a
+                key={l.href}
+                href={l.href}
+                target="_blank"
+                rel="noopener noreferrer"
+                className="inline-flex items-center gap-2 px-4 py-2 rounded-lg bg-purple-100 hover:bg-purple-200 text-purple-700 transition-colors"
+              >
+                <FileText className="w-4 h-4" />
+                {l.label}
+              </a>
+            ))}
+          </div>
+        )}
 
         {/* Links */}
         {(artifact.links?.repo || artifact.links?.demo || artifact.links?.paper || artifact.links?.website) && (

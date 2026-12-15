@@ -346,3 +346,26 @@
     color: hsl(var(--oxblood));
   }
 }
+
+/* Portfolio: brief accent highlight on a card reached from a "See:" link */
+@layer components {
+  .card-highlight {
+    position: relative;
+    z-index: 1;
+    animation: card-highlight 2s ease-out both;
+  }
+  @keyframes card-highlight {
+    0%, 35% {
+      box-shadow: 0 0 0 1px hsl(var(--accent-color) / 0.7), 0 0 0 5px hsl(var(--accent-color) / 0.1);
+    }
+    100% {
+      box-shadow: 0 0 0 1px hsl(var(--accent-color) / 0), 0 0 0 5px hsl(var(--accent-color) / 0);
+    }
+  }
+  @media (prefers-reduced-motion: reduce) {
+    .card-highlight {
+      animation: none;
+      box-shadow: 0 0 0 1px hsl(var(--accent-color) / 0.7);
+    }
+  }
+}

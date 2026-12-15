@@ -9,6 +9,7 @@
       "date": "2026-08",
       "year": 2026,
       "category": "software",
+      "problem": "AI-generated scores get reported as if one measure settled the construct, hiding how far the conclusion moves under other defensible measures.",
       "summary": "Open-source Python package for construct validity as partial identification: the set of admissible measures and the range of conclusions it permits. Given a researcher-authored nomological network, it reports admissible measurement sets and construct-identified ranges; empty sets and wide ranges are findings, not failures.",
       "details": [
         "Pure numpy/pandas computation over the score columns you supply: no GPU, no model weights, no API keys.",
@@ -50,6 +51,7 @@
       "date": "2026-08",
       "year": 2026,
       "category": "software",
+      "problem": "Economic claims are easy to state and hard to pin down, and “it compiles” says nothing about whether the formal statement means what the English did.",
       "summary": "Takes an economic claim stated in English to a kernel-checked Lean 4 formalization, with an auditable, replayable trace. Interpretation is reviewed before formalization, and verification ships as an inspectable bundle rather than a bare “it compiles” claim.",
       "details": [
         "Current release v2.0.0 \"Phoenix\": the v1 verified workflow plus measured AI-reviewer exercise and audit-gated assist libraries (bounded revision loop, proof-skeleton contract).",
@@ -831,6 +833,7 @@
       "title": "Personal Website",
       "organization": "Self",
       "date": "2024",
+      "problem": "A CV asks the reader to take every claim on trust; nothing on it can be checked.",
       "summary": "This website: a resume, a portfolio of open-source projects with their GitHub commit history, and a consulting page for independent methods review.",
       "tags": [
         "vibe-coded"
@@ -923,6 +926,7 @@
       "org": "Personal",
       "date": "2025",
       "year": 2025,
+      "problem": "The democracy-versus-autocracy debate cannot explain why Argentina stalled while Singapore grew.",
       "summary": "An authored analytical essay arguing that sustained development hinges on institutional adaptability — adaptive efficiency plus credible commitments — rather than regime type, read through the paired cases of Argentina and Singapore. Ships with an R Markdown appendix that reproduces every figure and statistic cited in the text from Maddison Project GDP per capita and Polity5 regime series.",
       "mode_visibility": "both",
       "links": {
@@ -941,6 +945,25 @@
       "pubType": "essay"
     },
     {
+      "id": "project-loro",
+      "type": "project",
+      "title": "Loro — private household AI",
+      "organization": "Personal",
+      "org": "Personal",
+      "date": "2026-12",
+      "year": 2026,
+      "category": "software",
+      "problem": "Cloud assistants send private household content to providers by default and cost more than they need to.",
+      "summary": "A private assistant for my household over a Tailscale network and a small Hetzner server, under a $15/month ceiling. A deterministic state machine owns consent, privacy routing, and authorization; private content runs locally or stops, never falling back to the cloud. Next: small typed decision gates (yes/no or a route, never prose) that must beat a rules baseline to earn their place.",
+      "mode_visibility": "build",
+      "links": {
+        "repo": "https://github.com/Bonorinoa/loro-starter"
+      },
+      "source_ids": {
+        "github": "loro-starter"
+      }
+    },
+    {
       "id": "project-silicus-ta-asfai",
       "type": "project",
       "title": "Silicus TA — ASFAI",
@@ -949,6 +972,7 @@
       "date": "2026-12",
       "year": 2026,
       "category": "software",
+      "problem": "AI lesson planners hand teachers finished material and keep no record of what the teacher actually approved.",
       "summary": "Lesson-planning assistant for teachers in which the AI proposes and the teacher confirms. I lead the system design and development for the American Society for AI (ASFAI) education committee; the deployed prototype records human checkpoints from objectives to published lesson versions.",
       "details": [
         "Silicus TA 3.0: teachers create a course, add sources, review proposed objectives, confirm a lesson plan, and explicitly publish a version. ASFAI Education is the records protocol, not the model or the LMS.",
@@ -982,6 +1006,7 @@
       "org": "Cognitio-EDU",
       "date": "2025-12",
       "year": 2025,
+      "problem": "Qualifier prep pits the self who plans against the self who procrastinates, and a to-do list enforces nothing.",
       "summary": "A study tracker with commitment and enforcement mechanisms for PhD qualifier prep. Users pre-commit to session durations (Kydland–Prescott style), and the app records deficits vs. surpluses, streaks, and a GitHub-style consistency heatmap — turning cognitive effort into an auditable scoreboard.",
       "tags": [
         "vibe-engineered"
@@ -1024,6 +1049,7 @@
       "org": "Personal",
       "date": "2022-11",
       "year": 2022,
+      "problem": "Patient intake burns clinic time on queues and paperwork, worst where staff are scarce.",
       "summary": "A Cohere-powered conversational assistant for healthcare intake — combining a custom conversant persona with grounded QA to help process patients, extract information for forms, and answer common-knowledge questions. Built with a six-person team as an exploration of virtual advisors for underserved regions.",
       "details": [
         "Team: Shambhavi Mishra, Augusto González-Bonorino, Mostafa Azazy, rebelgiri, Darrell Keller, Hugo Adolfsson"
@@ -1059,6 +1085,38 @@
       "category": "software"
     },
     {
+      "id": "project-kevin",
+      "type": "project",
+      "title": "Kevin — open-domain QA for higher ed",
+      "organization": "Marist College",
+      "org": "Marist College",
+      "date": "2020",
+      "displayDate": "2020–2023",
+      "year": 2020,
+      "category": "software",
+      "badge": "Peer-reviewed",
+      "problem": "Before RAG was standard, college information assistants couldn't answer open questions from the university's own pages.",
+      "summary": "Led five students and two faculty building an open-source question-answering system: sparse retrieval over the university's pages plus a BERT reader fine-tuned on a question-answer set we annotated, at about 80% lower cost than the previous system. Later versions extended it into a multipurpose assistant and a semi-autonomous knowledge-discovery architecture, built plug-and-play so components could be swapped as models changed.",
+      "mode_visibility": "build",
+      "extraLinks": [
+        {
+          "label": "paper 2022",
+          "href": "https://doi.org/10.5220/0011059000003182"
+        },
+        {
+          "label": "Adaptive Kevin",
+          "href": "https://doi.org/10.1007/978-3-031-40501-3_7"
+        },
+        {
+          "label": "AutoKevin slides",
+          "href": "https://ecc.marist.edu/documents/2978505/2980816/Augusto+Gonzalez+Bonorino/ff6cdd26-345d-4835-964b-30d5c6a19531"
+        }
+      ],
+      "source_ids": {
+        "doi": "10.5220/0011059000003182"
+      }
+    },
+    {
       "id": "pub-jqc-quantum-riccati-2022",
       "type": "paper",
       "title": "Near-term hybrid quantum computing solution to the matrix Riccati equations",
@@ -1090,6 +1148,7 @@
       "date": "2026-10",
       "year": 2026,
       "category": "research",
+      "problem": "Synthetic “cultural” respondents are usually built by naming a country in the prompt, so nobody can tell what was imposed from what the model already assumed.",
       "summary": "An inspectable construction for mapping declared aggregate preference anchors into group-indexed choice policies. The current study evaluates sixteen country adapters across twenty-three World Values Survey items, separating recovery of imposed labels, transfer to new text, human cross-survey coherence, and model–human agreement.",
       "details": [
         "Authors: Gonzalez-Bonorino, A., Biriukova, K., & Capra, M.",

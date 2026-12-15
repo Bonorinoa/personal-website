@@ -77,7 +77,7 @@ const Build = () => {
           </motion.header>
 
           {/* Philosophy */}
-          <BuildPhilosophy />
+          <BuildPhilosophy onJump={() => setActiveTag(null)} />
           <WorkspaceStrip />
 
           {/* Selected projects */}

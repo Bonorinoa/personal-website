@@ -63,7 +63,7 @@ export interface Evidence {
   benchmarks?: string | null;
 }
 
-export type OrgScope = 'Personal' | 'EconLLM-Lab' | 'Perwell' | 'Cognitio-EDU' | 'Academic' | 'Other';
+export type OrgScope = 'Personal' | 'EconLLM-Lab' | 'Perwell' | 'Cognitio-EDU' | 'Academic' | 'Marist College' | 'Other';
 
 export interface SourceIds {
   doi?: string | null;
@@ -99,6 +99,12 @@ export interface Artifact {
   endDate?: string;       // For ongoing roles/education
   /** Free-text date shown as-is instead of the formatted range, e.g. "Summer 2025". */
   displayDate?: string;
+  /** Portfolio: one sentence on what was broken before this was built. */
+  problem?: string;
+  /** Portfolio: evidence label for a card with no repository, e.g. "Peer-reviewed". */
+  badge?: string;
+  /** Portfolio: labelled evidence links beyond repo / demo / paper. */
+  extraLinks?: { label: string; href: string }[];
   summary: string;
   details?: string[];     // Bullet points for expanded view
   links?: ArtifactLinks;

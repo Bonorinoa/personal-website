@@ -115,7 +115,7 @@ export function ProjectCard({ artifact, onOpen, onPushedAt }: ProjectCardProps) 
   const stars = (artifact as unknown as { stars?: number }).stars;
   const [signals, setSignals] = useState<SignalsResult | null>(null);
 
-  const headerDate = signals?.headerDate || (artifact.date || '').slice(0, 7);
+  const headerDate = signals?.headerDate || artifact.displayDate || (artifact.date || '').slice(0, 7);
   const demoHref = artifact.links?.demo ?? signals?.homepage;
   const demoIsHomepage = !artifact.links?.demo && !!signals?.homepage;
 
@@ -175,6 +175,17 @@ export function ProjectCard({ artifact, onOpen, onPushedAt }: ProjectCardProps) 
         )
       )}
 
+      {/* Problem: what was broken before this existed */}
+      {artifact.problem && (
+        <p className="text-sm text-foreground/80 leading-relaxed mb-3">
+          <span className="font-mono text-[10px] uppercase tracking-[0.18em] text-muted-foreground mr-2">
+            Problem
+          </span>
+          <span className="sr-only">: </span>
+          {artifact.problem}
+        </p>
+      )}
+
       {/* Summary */}
       <p className="text-sm text-foreground/80 leading-relaxed line-clamp-3 mb-4">
         {artifact.summary}
@@ -189,6 +200,15 @@ export function ProjectCard({ artifact, onOpen, onPushedAt }: ProjectCardProps) 
         </div>
       )}
 
+      {/* Evidence badge for work with no repository */}
+      {artifact.badge && (
+        <div className="mb-4">
+          <span className="inline-block font-mono text-[10px] uppercase tracking-[0.14em] px-1.5 py-0.5 border border-cobalt/40 text-cobalt">
+            {artifact.badge}
+          </span>
+        </div>
+      )}
+
       {/* Commit sparkline (real signal) */}
       {gh && (
         <div className="mb-4" onClick={(e) => e.stopPropagation()}>
@@ -197,7 +217,7 @@ export function ProjectCard({ artifact, onOpen, onPushedAt }: ProjectCardProps) 
       )}
 
       {/* Footer row: links */}
-      <div className="mt-auto pt-4 hairline-t flex items-center gap-4">
+      <div className="mt-auto pt-4 hairline-t flex flex-wrap items-center gap-x-4">
         {artifact.links?.repo && (
           <a
             href={artifact.links.repo}
@@ -235,6 +255,18 @@ export function ProjectCard({ artifact, onOpen, onPushedAt }: ProjectCardProps) 
             <FileText className="w-3.5 h-3.5" /> paper
           </a>
         )}
+        {artifact.extraLinks?.map((l) => (
+          <a
+            key={l.href}
+            href={l.href}
+            target="_blank"
+            rel="noopener noreferrer"
+            onClick={(e) => e.stopPropagation()}
+            className="inline-flex items-center gap-1.5 text-xs text-muted-foreground hover:text-cobalt transition-colors min-h-[44px] py-2"
+          >
+            <FileText className="w-3.5 h-3.5" /> {l.label}
+          </a>
+        ))}
       </div>
     </article>
   );

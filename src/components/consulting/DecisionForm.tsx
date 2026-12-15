@@ -1,6 +1,6 @@
-import { useState, type FormEvent } from 'react';
+import { useEffect, useState, type FormEvent } from 'react';
 import { Button } from '@/components/ui/button';
-import { CALENDLY_LINK, CONSULTING_INBOX } from '@/data/consulting';
+import { CALENDLY_LINK, CONSULTING_INBOX, pillarById, type PillarId } from '@/data/consulting';
 import { supabase } from '@/integrations/supabase/client';
 
 const fieldClass =
@@ -10,7 +10,43 @@ const placeholderClass = 'placeholder:text-[hsl(var(--muted-ink)/0.6)]';
 
 const labelClass = 'font-mono text-[11px] uppercase tracking-[0.18em] text-[hsl(var(--muted-ink))]';
 
-export function DecisionForm() {
+/** The first question changes with the service the visitor was reading. */
+const QUESTIONS: Record<PillarId, { label: string; placeholder: string; cost: string; costPlaceholder: string }> = {
+  measure: {
+    label: 'What decision?',
+    placeholder: "e.g. Whether to roll out a pricing change based on last quarter's A/B test",
+    cost: 'Cost of being wrong',
+    costPlaceholder: "e.g. We'd fund the wrong program for a year, a published estimate gets retracted",
+  },
+  population: {
+    label: 'Whose response do you need, and for what decision?',
+    placeholder: 'e.g. How rural households in two provinces would respond to a new subsidy design',
+    cost: 'Cost of being wrong',
+    costPlaceholder: 'e.g. A national rollout designed around the wrong response',
+  },
+  'private-ai': {
+    label: 'What do you want to run privately, and for whom?',
+    placeholder: 'e.g. A shared assistant for a family of five, or document search for a six-person office',
+    cost: 'What must not happen',
+    costPlaceholder: 'e.g. Client files leaving the office, a monthly bill above $30',
+  },
+  other: {
+    label: 'What is the problem?',
+    placeholder: 'Describe it in your own words',
+    cost: 'What is at stake',
+    costPlaceholder: 'e.g. What happens if this is not solved, or is solved badly',
+  },
+};
+
+interface DecisionFormProps {
+  /** Service the visitor was reading; saved with the inquiry. */
+  topic: PillarId;
+  /** Text carried over from the terminal's "Other" column. */
+  prefill?: string;
+}
+
+export function DecisionForm({ topic, prefill }: DecisionFormProps) {
+  const q = QUESTIONS[topic];
   const [decision, setDecision] = useState('');
   const [deadline, setDeadline] = useState('');
   const [cost, setCost] = useState('');
@@ -20,15 +56,19 @@ export function DecisionForm() {
   const [submittedEmail, setSubmittedEmail] = useState('');
   const [status, setStatus] = useState<'idle' | 'sending' | 'sent' | 'error'>('idle');
 
+  useEffect(() => {
+    if (prefill) setDecision(prefill);
+  }, [prefill]);
+
   const mailtoFallback = () => {
     const body = [
-      'What decision?',
+      q.label,
       decision,
       '',
       'Deadline',
       deadline,
       '',
-      'Cost of being wrong',
+      q.cost,
       cost,
       '',
       'Reply to',
@@ -57,6 +97,7 @@ export function DecisionForm() {
         deadline: deadline.trim(),
         cost: cost.trim(),
         email: trimmedEmail || null,
+        topic,
       }));
     } catch (err) {
       error = { message: err instanceof Error ? err.message : String(err) };
@@ -105,7 +146,10 @@ export function DecisionForm() {
   return (
     <form onSubmit={handleSubmit} className="relative max-w-xl" aria-busy={busy}>
       <p className="mt-3 font-serif italic text-[14px] text-[hsl(var(--muted-ink))]">
-        Twenty minutes. Deadline and cost of being wrong, not a pitch deck.
+        Twenty minutes. A deadline and what is at stake, not a pitch deck.
+      </p>
+      <p className="mt-2 font-mono text-[11px] uppercase tracking-[0.18em] text-[hsl(var(--muted-ink))]">
+        About: <span className="text-[hsl(var(--oxblood))]">{pillarById(topic).tab}</span>
       </p>
 
       <div aria-hidden="true" className="absolute -left-[9999px] h-px w-px overflow-hidden">
@@ -124,7 +168,7 @@ export function DecisionForm() {
       <fieldset disabled={busy} className="mt-6 space-y-5">
         <div>
           <label className={labelClass} htmlFor="decision">
-            What decision?
+            {q.label}
           </label>
           <textarea
             id="decision"
@@ -132,7 +176,7 @@ export function DecisionForm() {
             rows={3}
             value={decision}
             onChange={(e) => setDecision(e.target.value)}
-            placeholder="e.g. Whether to roll out a pricing change based on last quarter's A/B test"
+            placeholder={q.placeholder}
             className={inputClass}
           />
         </div>
@@ -154,7 +198,7 @@ export function DecisionForm() {
 
         <div>
           <label className={labelClass} htmlFor="cost">
-            Cost of being wrong
+            {q.cost}
           </label>
           <textarea
             id="cost"
@@ -162,7 +206,7 @@ export function DecisionForm() {
             rows={3}
             value={cost}
             onChange={(e) => setCost(e.target.value)}
-            placeholder="e.g. We'd fund the wrong program for a year, a published estimate gets retracted"
+            placeholder={q.costPlaceholder}
             className={inputClass}
           />
         </div>

@@ -9,6 +9,7 @@ interface Inquiry {
   deadline: string;
   cost: string;
   email: string | null;
+  topic: string | null;
   status: string;
   created_at: string;
 }
@@ -64,6 +65,7 @@ export function ConsultingInquiries() {
             <div className="flex items-center justify-between gap-3">
               <span className="text-xs text-muted-foreground">
                 {new Date(item.created_at).toLocaleString()}
+                {item.topic && ` · ${item.topic}`}
                 {item.status === 'new' && ' · new'}
               </span>
               {item.status === 'new' && (

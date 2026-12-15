@@ -1,73 +1,182 @@
 export const CONSULTING_INBOX = 'agbonorino@proton.me';
 export const CALENDLY_LINK = 'https://calendly.com/agbonorino-proton';
 
-export interface ConsultingLink {
+export type PillarId = 'measure' | 'population' | 'private-ai' | 'other';
+
+export interface EvidenceLink {
   label: string;
-  href?: string;
+  href: string;
 }
 
-export interface ConsultingNode {
-  id: '01' | '02' | '03';
+export interface EvidenceItem {
   title: string;
-  scope: string;
-  question: string;
-  body: string;
-  reduction: string;
-  /** Plain-language gloss for notation used in this stage. */
-  glosses?: string[];
-  /** Plain sentence shown right after the body. */
-  bodyNote?: string;
-  /** One plain "For example:" line. */
-  example?: string;
-  links: ConsultingLink[];
+  kind: string;
+  line: string;
+  /** Honest status or limit, shown in italics under the line. */
+  note?: string;
+  links: EvidenceLink[];
 }
 
-export const NODES: ConsultingNode[] = [
+export interface Pillar {
+  id: PillarId;
+  /** Number key and index label. */
+  key: '1' | '2' | '3' | '4';
+  tab: string;
+  command: string;
+  status: string;
+  problem?: string;
+  approach?: string[];
+  glosses?: string[];
+  evidence?: EvidenceItem[];
+  /** What an engagement looks like. */
+  start?: string;
+}
+
+export const LORO_REPO_API = 'https://api.github.com/repos/Bonorinoa/loro-starter';
+
+export const PILLARS: Pillar[] = [
   {
-    id: '01',
-    title: 'Upstream',
-    scope: 'define the construct · generate measures · process data',
-    question: "We need to measure something we can't observe yet",
-    body: "Before you build a measure, I review the construct and the candidate measures — what each one can and can't capture — and check the processing chain for provenance, so a reviewer can see where each number came from.",
-    reduction: 'which measure is worth building first.',
-    glosses: ["Construct — the thing you want to measure but can't observe directly, like trust or wellbeing."],
-    example:
-      "For example: a city wants a 'neighborhood trust' score from survey items and 311 calls. Which items belong, and which only measure who answers surveys?",
-    links: [],
-  },
-  {
-    id: '02',
-    title: 'Midstream',
-    scope: 'specification & multiverse analysis · admissible set M*',
-    question: "Is our measure entitled to the claim we're making?",
-    body: 'Construct validity as partial identification: the admissible measurement set M*, and the range of conclusions your assumptions actually permit. An empty set is a finding.',
-    reduction: 'which measure is load-bearing — remove it and the conclusion moves — and which to drop.',
-    bodyNote: "An empty set means no measure fits all your assumptions — so the claim, as stated, isn't supported.",
-    glosses: ["M* — the set of measures your assumptions can't rule out."],
-    example:
-      "For example: a team's 'cultural fit' index drives a hiring screen. Does the claim survive if one survey item is dropped?",
-    links: [
-      {
-        label: 'Construct-Identified Inference',
-        href: 'https://augustogbonorino.substack.com/p/construct-identified-inference',
-      },
-      { label: 'cvprofiles (open source)', href: 'https://github.com/Bonorinoa/cvprofiles' },
-      { label: 'Interactive demo', href: 'https://cvprofiles-demo.streamlit.app/' },
+    id: 'measure',
+    key: '1',
+    tab: 'Audit a measure',
+    command: 'select 01_measure_audit',
+    status: 'construct validity as partial identification',
+    problem:
+      'A team is about to act on a score, an index or a test result without knowing whether the conclusion survives a different, equally reasonable way of building that number.',
+    approach: [
+      "Before the measure is built: review what you want to capture and the candidate measures, and trace where each number comes from.",
+      "Once it exists: find the set of measures your assumptions can't rule out (M*). If that set is empty, the claim as stated isn't supported, and that is a finding.",
+      'Before the decision: the range of answers the data allows [L, U], turned into act now, act with a hedge, or collect one more thing first.',
     ],
+    glosses: [
+      "M* — the measures your assumptions can't rule out.",
+      '[L, U] — the lowest and highest answer the data allows.',
+    ],
+    evidence: [
+      {
+        title: 'cvprofiles',
+        kind: 'Open-source Python package',
+        line: 'Reports which measurements survive your own theory and the range of conclusions they permit. Try it on a sample dataset in the live demo.',
+        links: [
+          { label: 'Live demo', href: 'https://cvprofiles-demo.streamlit.app/' },
+          { label: 'Repository', href: 'https://github.com/Bonorinoa/cvprofiles' },
+        ],
+      },
+      {
+        title: 'Construct-Identified Inference',
+        kind: 'Essay',
+        line: 'The method in plain terms: measurement, specification and sampling as three separate uncertainties.',
+        links: [{ label: 'Read the essay', href: 'https://augustogbonorino.substack.com/p/construct-identified-inference' }],
+      },
+    ],
+    start:
+      "A 20-minute call about the question and the data behind it, then a short written memo: what the evidence supports, what it doesn't, and what to collect next.",
   },
   {
-    id: '03',
-    title: 'Downstream',
-    scope: 'estimand · estimator · identified range [L,U] · robustness',
-    question: 'Is the number defensible — and what do we do?',
-    body: 'I check what the estimate is actually measuring and how sturdy it is, then translate the range into a decision: act now, act with a hedge, or collect one more thing first — plus a plain statement of what the evidence does not establish.',
-    reduction: 'what to collect next to shrink the range.',
-    glosses: ['[L, U] — the range of answers the data allows, from lowest (L) to highest (U).'],
-    example:
-      'For example: a program evaluation gives a 4–11% effect. Is the low end still worth the budget, or is one more data source cheaper than being wrong?',
-    links: [],
+    id: 'population',
+    key: '2',
+    tab: 'Simulate a population',
+    command: 'select 02_synthetic_panel',
+    status: 'survey-anchored digital twins',
+    problem:
+      "You need to know how a population would respond to a policy, a message or a price, and you can't field a survey for every question. Off-the-shelf AI personas answer too agreeably and drift toward rich, Western respondents.",
+    approach: [
+      'Build a panel of synthetic respondents anchored to real survey data. These are social and economic twins of people, not engineering twins of machines.',
+      'Write down, before any run, which human patterns the panel must reproduce and how that will be checked.',
+      'Report where the panel fails, so you know which questions it may be used for and which it may not.',
+    ],
+    evidence: [
+      {
+        title: 'Latin America Digital Twin study, Colombia',
+        kind: 'Preregistration · OSF, 2026',
+        line: 'A twin panel of 1,000 Colombians, with construction and every analysis fixed before fieldwork. Co-author, with the Talking to Machines group at Nuffield College, Oxford.',
+        links: [{ label: 'OSF record', href: 'https://doi.org/10.17605/OSF.IO/U9TZM' }],
+      },
+      {
+        title: 'Synthetic Cultural Agents from Aggregate Anchors',
+        kind: 'Working paper',
+        line: 'Sixteen country adapters tested on twenty-three World Values Survey items, with the checks reported separately and the failures included.',
+        links: [
+          { label: 'arXiv', href: 'https://arxiv.org/abs/2610.06562' },
+          { label: 'Repository', href: 'https://github.com/EconLLM-Lab/SCA2_PofW' },
+        ],
+      },
+      {
+        title: 'LLMs model non-WEIRD populations',
+        kind: 'Paper · forthcoming, Research in Experimental Economics',
+        line: 'Experiments on whether simulated respondents reproduce behaviour outside Western samples.',
+        links: [{ label: 'arXiv', href: 'https://arxiv.org/abs/2501.06834' }],
+      },
+    ],
+    start:
+      'A 20-minute scoping call, then a written design: which survey anchors, which checks, and what the panel may and may not be used for.',
+  },
+  {
+    id: 'private-ai',
+    key: '3',
+    tab: 'Run AI you own',
+    command: 'select 03_private_ai',
+    status: 'households and small businesses',
+    problem:
+      "Assistant subscriptions run $20–200 per person each month, and your prompts, voice and memory sit on someone else's servers. Home-made setups tend to break on restart or leave a door open to the internet.",
+    approach: [
+      'A private network over Tailscale with no public ports. Its free tier is enough for a household or a small team.',
+      'Open-weight models only, on your own hardware or through providers contracted to keep no data.',
+      'The AI proposes and a person confirms. Every consequential step is logged, so the system can explain itself afterwards.',
+      'A monthly cost stated up front, with what is live and what is still planned marked as such.',
+    ],
+    evidence: [
+      {
+        title: 'loro-starter',
+        kind: 'Open blueprint',
+        line: 'Architecture, decision guide and operations kit for a household AI network. The reference build runs at about $10–13 a month against a $15 cap, and answers by voice in 3.7 seconds at the median.',
+        note: 'From its own ledger: the private hub, voice surface and verified tools are live; the move to a single runtime is in progress (December 2026); fully local document reading is planned for early 2027.',
+        links: [
+          { label: 'Repository', href: 'https://github.com/Bonorinoa/loro-starter' },
+          { label: 'Blueprint', href: 'https://github.com/Bonorinoa/loro-starter/blob/main/BLUEPRINT.md' },
+        ],
+      },
+      {
+        title: 'Silicus TA 3.0',
+        kind: 'Deployed prototype · ASFAI education committee',
+        line: "The human checkpoint in a real product: the AI drafts objectives and lesson plans, the teacher confirms each one, a published version can't change, and course records stay in the teacher's browser.",
+        note: 'The hosted demo needs a passcode, and there the source text passes through the host and a model provider; the repository says so. Self-hosting uses your own key.',
+        links: [
+          { label: 'Repository', href: 'https://github.com/Bonorinoa/SilicusTA--ASFAI' },
+          { label: 'Hosted demo', href: 'https://silicus-ta.vercel.app' },
+        ],
+      },
+    ],
+    start:
+      'A 20-minute call about who will use it and what must stay private, then a written build plan with the monthly cost.',
+  },
+  {
+    id: 'other',
+    key: '4',
+    tab: 'Other',
+    command: 'select 04_other',
+    status: 'ask the agent, or ask me',
   },
 ];
+
+export function pillarById(id: string | null | undefined): Pillar {
+  return PILLARS.find((pillar) => pillar.id === id) ?? PILLARS[0];
+}
+
+/** What all three kinds of work have in common. */
+export const METHOD: { id: string; title: string; line: string }[] = [
+  { id: '01', title: 'Criteria first', line: 'What would count as success or failure is written down before the result exists.' },
+  { id: '02', title: 'Checkable evidence', line: 'Code, data and a record of each decision ship with the answer.' },
+  { id: '03', title: 'Stated limits', line: 'Every deliverable says plainly what it does not establish.' },
+];
+
+export const METHOD_ESSAY_LINK = 'https://augustogbonorino.substack.com/p/construct-identified-inference';
+
+export const PERWELL = {
+  text: "Organizations that need well-being or engagement measured and acted on, not only reviewed, work with Perwell Group, the small team I co-founded. It combines executive coaching, organizational research and AI; my part is the measurement.",
+  linkLabel: 'perwellgroup.com ↗',
+  href: 'https://perwellgroup.com/',
+};
 
 export interface WritingItem {
   kind: string;
@@ -101,51 +210,6 @@ export const WRITING: WritingItem[] = [
     href: 'https://doi.org/10.17605/OSF.IO/U9TZM',
     blurb: 'A 1,000-person digital-twin panel, with every analysis fixed before fieldwork. Co-author.',
   },
-];
-
-export interface WorkWay {
-  title: string;
-  who: string;
-  what: string;
-  format: string;
-  linkLabel: string;
-  href: string;
-  external?: boolean;
-}
-
-/** Routing only: Perwell keeps its own site and discovery call. */
-export const WORK_WAYS: WorkWay[] = [
-  {
-    title: 'Independent review',
-    who: 'A research lead or data team about to act on one number.',
-    what: 'I review whether the evidence supports the decision, with the criteria fixed before the result.',
-    format: 'A 20-minute call, then a short written memo.',
-    linkLabel: 'Start a review ↓',
-    href: '#decision',
-  },
-  {
-    title: 'With Perwell Group',
-    who: 'Organizations that need well-being or engagement measured and acted on, not just reviewed.',
-    what: "I'm a co-founder of Perwell Group, a small team that combines executive coaching, organizational research and AI. My part is measurement: turning text, audio and survey data into validated measures of subjective outcomes.",
-    format: 'Diagnostic studies, analytics and AI-supported measurement, run by the team.',
-    linkLabel: 'perwellgroup.com ↗',
-    href: 'https://perwellgroup.com/',
-    external: true,
-  },
-];
-
-export const METHOD_ESSAY_LINK = 'https://augustogbonorino.substack.com/p/construct-identified-inference';
-
-export const INTRO =
-  "For research leads, policy teams and data teams who are about to act on a number: a second look at whether the evidence supports the decision, before it's made.";
-
-export const DEMOS_LINE =
-  'Worked examples for this stage are in progress. For now, this essay walks through the method.';
-
-export const WHAT_YOU_GET: { id: string; title: string; line: string }[] = [
-  { id: '01', title: 'A call', line: 'A 20-minute call about the question and the data behind it.' },
-  { id: '02', title: 'A written memo', line: "A short written memo on what the evidence supports, what it doesn't, and which measure carries the result." },
-  { id: '03', title: 'Next steps', line: 'A plain list of what to collect next to narrow the answer.' },
 ];
 
 export interface Note {

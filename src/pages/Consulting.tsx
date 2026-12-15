@@ -1,24 +1,51 @@
+import { useCallback, useState } from 'react';
 import { Helmet } from 'react-helmet-async';
-import { Link } from 'react-router-dom';
+import { Link, useSearchParams } from 'react-router-dom';
 import { useWorld } from '@/hooks/useWorld';
 import { Navigation } from '@/components/shared/Navigation';
 import { Footer } from '@/components/shared/Footer';
-import { NomologicalNet } from '@/components/consulting/NomologicalNet';
+import { ServiceTerminal } from '@/components/consulting/ServiceTerminal';
 import { DecisionForm } from '@/components/consulting/DecisionForm';
-import { NOTES, WHAT_YOU_GET, WRITING, WORK_WAYS } from '@/data/consulting';
+import { METHOD, METHOD_ESSAY_LINK, NOTES, PERWELL, WRITING, pillarById, type PillarId } from '@/data/consulting';
 
 const kicker = 'font-mono text-[11px] uppercase tracking-[0.22em] text-[hsl(var(--oxblood))]';
+const inkLink =
+  'text-[hsl(var(--oxblood))] underline decoration-[hsl(var(--oxblood)/0.35)] underline-offset-4 hover:decoration-[hsl(var(--oxblood))]';
 
-const TITLE = 'Methods review | Augusto González-Bonorino';
+const TITLE = 'Consulting | Augusto González-Bonorino';
 const META_DESCRIPTION =
-  'A second look at the evidence behind a decision: which measures your assumptions allow, the range of answers the data supports, and what to collect next.';
+  'Consulting by an economist: audits of the measures behind a decision, survey-anchored synthetic panels, and private AI for households and small businesses.';
 const SOCIAL_DESCRIPTION =
-  "Before you act on a number: what the evidence supports, what it doesn't, and what to collect next.";
+  'Evidence you can safely act on: measurement audits, synthetic respondent panels, and AI you own.';
 const URL = 'https://augusto-gonzalezbonorino.com/consulting';
 
 const Consulting = () => {
   useWorld('academic');
   const showNotes = NOTES.length >= 2;
+  const [searchParams, setSearchParams] = useSearchParams();
+  const active = pillarById(searchParams.get('service')).id;
+  const [draft, setDraft] = useState('');
+
+  const selectService = useCallback(
+    (id: PillarId) => {
+      setSearchParams(
+        (prev) => {
+          const next = new URLSearchParams(prev);
+          next.set('service', id);
+          return next;
+        },
+        { replace: true },
+      );
+    },
+    [setSearchParams],
+  );
+
+  const goToForm = useCallback((text?: string) => {
+    if (text) setDraft(text);
+    const reduce = window.matchMedia('(prefers-reduced-motion: reduce)').matches;
+    document.getElementById('start')?.scrollIntoView({ behavior: reduce ? 'auto' : 'smooth', block: 'start' });
+    document.getElementById('decision')?.focus({ preventScroll: true });
+  }, []);
 
   return (
     <>
@@ -39,69 +66,61 @@ const Consulting = () => {
 
         <main className="max-w-5xl mx-auto px-4 sm:px-6 lg:px-8 pt-20 sm:pt-28 pb-8">
           <header>
-            <div className={kicker}>§ Methods review</div>
+            <div className={kicker}>§ Consulting</div>
             <h1
-              className="mt-5 font-serif font-medium leading-[1.05] tracking-tight"
+              className="mt-5 max-w-[16ch] font-serif font-medium leading-[1.05] tracking-tight"
               style={{ fontSize: 'clamp(2.4rem, 6vw, 3.8rem)' }}
             >
-              Methods review
+              Evidence you can safely act on.
             </h1>
             <p className="mt-5 max-w-3xl font-serif text-lg italic leading-relaxed text-[hsl(var(--muted-ink))] sm:text-xl">
-              Independent review at three stages of an empirical pipeline — criteria <em>frozen before the result</em>, so the finding is one you can act on.
+              Three kinds of work, one habit: the criteria are <em>fixed before the result</em>.
+            </p>
+            <p className="mt-6 flex flex-wrap gap-x-6 gap-y-1 font-mono text-[12px] tracking-wide">
+              <a href="#method" className={`${inkLink} inline-flex min-h-[44px] items-center`}>
+                Scroll to read the method ↓
+              </a>
+              <a href="#services" className={`${inkLink} inline-flex min-h-[44px] items-center`}>
+                Skip to services →
+              </a>
             </p>
           </header>
 
-          <section aria-labelledby="two-ways" className="mt-10 border-t border-[hsl(var(--rule))] pt-6">
-            <div id="two-ways" className={kicker}>§ Two ways to work</div>
-            <div className="mt-5 grid grid-cols-1 gap-5 md:grid-cols-2">
-              {WORK_WAYS.map((way) => (
-                <article
-                  key={way.title}
-                  className="flex flex-col rounded-[2px] border border-[hsl(var(--rule))] bg-[hsl(var(--paper))] p-5 sm:p-6"
-                >
-                  <h2 className="font-serif text-xl font-medium leading-tight">{way.title}</h2>
-                  <p className="mt-3 font-serif text-[15px] italic leading-relaxed text-[hsl(var(--muted-ink))]">{way.who}</p>
-                  <p className="mt-3 font-serif text-[15px] leading-relaxed text-foreground/85">{way.what}</p>
-                  <p className="mt-3 font-serif text-[14px] leading-relaxed text-[hsl(var(--muted-ink))]">{way.format}</p>
-                  <div className="mt-auto pt-5">
-                    <a
-                      href={way.href}
-                      {...(way.external ? { target: '_blank', rel: 'noreferrer' } : {})}
-                      className="inline-flex min-h-[44px] items-center font-serif text-[15px] text-[hsl(var(--oxblood))] underline decoration-[hsl(var(--oxblood)/0.35)] underline-offset-4 hover:decoration-[hsl(var(--oxblood))]"
-                    >
-                      {way.linkLabel}
-                    </a>
-                  </div>
-                </article>
-              ))}
-            </div>
-            <p className="mt-4 font-serif text-[14px] italic text-[hsl(var(--muted-ink))]">
-              Not sure which fits?{' '}
-              <a
-                href="#decision"
-                className="text-[hsl(var(--oxblood))] underline decoration-[hsl(var(--oxblood)/0.35)] underline-offset-4 hover:decoration-[hsl(var(--oxblood))]"
-              >
-                Write anyway
-              </a>
-              ; I'll point you to the right one.
-            </p>
-          </section>
-
-          <div className="mt-10">
-            <NomologicalNet />
-          </div>
-
-          <section className="mt-10 border-t border-[hsl(var(--rule))] pt-6">
-            <div className={kicker}>What you get</div>
+          <section id="method" aria-labelledby="method-heading" className="mt-8 scroll-mt-20 border-t border-[hsl(var(--rule))] pt-6">
+            <h2 id="method-heading" className={kicker}>§ I · Method</h2>
             <div className="mt-5 grid grid-cols-1 gap-6 md:grid-cols-3">
-              {WHAT_YOU_GET.map((item) => (
+              {METHOD.map((item) => (
                 <div key={item.id}>
                   <div className="font-mono text-[11px] tracking-[0.2em] text-[hsl(var(--oxblood))]">{item.id}</div>
-                  <div className="mt-2 font-serif text-[17px] font-medium">{item.title}</div>
+                  <h3 className="mt-2 font-serif text-[17px] font-medium">{item.title}</h3>
                   <p className="mt-1 text-[14px] leading-relaxed text-[hsl(var(--muted-ink))]">{item.line}</p>
                 </div>
               ))}
             </div>
+            <p className="mt-5 font-serif text-[14px] italic text-[hsl(var(--muted-ink))]">
+              The longer version is in{' '}
+              <a href={METHOD_ESSAY_LINK} target="_blank" rel="noreferrer" className={inkLink}>
+                Construct-Identified Inference
+              </a>
+              .
+            </p>
+          </section>
+
+          <section id="services" aria-labelledby="services-heading" className="mt-12 scroll-mt-20 border-t border-[hsl(var(--rule))] pt-6">
+            <h2 id="services-heading" className={kicker}>§ II · Services</h2>
+            <div className="mt-5">
+              <ServiceTerminal active={active} onSelect={selectService} onWrite={goToForm} />
+            </div>
+          </section>
+
+          <section aria-labelledby="institutions-heading" className="mt-12 border-t border-[hsl(var(--rule))] pt-6">
+            <h2 id="institutions-heading" className={kicker}>§ For institutions</h2>
+            <p className="mt-4 max-w-3xl font-serif text-[15px] leading-relaxed text-foreground/85">
+              {PERWELL.text}{' '}
+              <a href={PERWELL.href} target="_blank" rel="noreferrer" className={inkLink}>
+                {PERWELL.linkLabel}
+              </a>
+            </p>
           </section>
 
           {showNotes && (
@@ -142,19 +161,19 @@ const Consulting = () => {
           </section>
 
           <p className="mt-14 font-serif text-[15px] text-[hsl(var(--muted-ink))]">
-            Augusto González-Bonorino is an economist (ASU) and the author of cvprofiles.{' '}
+            Augusto González-Bonorino is an economist (ASU) and the author of cvprofiles and loro-starter.{' '}
             <Link
               to="/academic"
-              className="text-[hsl(var(--oxblood))] underline decoration-[hsl(var(--oxblood)/0.35)] underline-offset-4 hover:decoration-[hsl(var(--oxblood))]"
+              className={inkLink}
             >
               Resume →
             </Link>
           </p>
 
-          <section id="decision" className="mt-8 scroll-mt-20 border-t border-[hsl(var(--rule))] pt-8">
+          <section id="start" className="mt-8 scroll-mt-20 border-t border-[hsl(var(--rule))] pt-8">
             <div className={kicker}>Start here</div>
             <div className="mt-6">
-              <DecisionForm />
+              <DecisionForm topic={active} prefill={draft} />
             </div>
           </section>
 

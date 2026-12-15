@@ -121,7 +121,7 @@ const Index = () => {
                 to="/consulting"
                 className="font-serif italic text-sm sm:text-base text-[hsl(var(--oxblood))] underline-offset-4 hover:underline transition-colors"
               >
-                § Independent review for a named decision →
+                § Consulting: measurement audits, synthetic panels, private AI →
               </Link>
             </motion.p>
           </section>

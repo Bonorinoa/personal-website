@@ -116,6 +116,7 @@ export type Database = {
           email: string | null
           id: string
           status: string
+          topic: string | null
           updated_at: string
         }
         ComputedFields: never
@@ -127,6 +128,7 @@ export type Database = {
           email?: string | null
           id?: string
           status?: string
+          topic?: string | null
           updated_at?: string
         }
         Update: {
@@ -137,6 +139,7 @@ export type Database = {
           email?: string | null
           id?: string
           status?: string
+          topic?: string | null
           updated_at?: string
         }
         Relationships: []
